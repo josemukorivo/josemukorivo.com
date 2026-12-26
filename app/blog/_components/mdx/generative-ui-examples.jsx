@@ -33,9 +33,9 @@ const ARTICLE_OUTPUT = {
 
 const RESUME_OUTPUT = {
   description:
-    "A two-page résumé covering AI product engineering, engineering leadership, conversational AI, full-stack systems, fintech, and cloud infrastructure.",
-  href: "/joseph-mukorivo-ai-product-engineer-resume.pdf",
-  title: "Joseph Mukorivo — AI Product Engineer"
+    "A two-page résumé covering engineering leadership, results, founder work, AI product engineering, and technical depth.",
+  href: "/joseph-mukorivo-head-of-engineering-resume.pdf",
+  title: "Joseph Mukorivo — Head of Engineering"
 };
 
 const PHOTO_OUTPUT = {

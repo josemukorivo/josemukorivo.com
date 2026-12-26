@@ -1,0 +1,288 @@
+/* Lands exactly where the header's own Menu was. */
+.close {
+  position: absolute;
+  top: calc((var(--bar-height) - 44px) / 2);
+  right: var(--page-pad);
+}
+
+/* Two lines that cross to close. */
+.lines {
+  position: relative;
+  width: 18px;
+  height: 10px;
+}
+
+.lines::before,
+.lines::after {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1.75px;
+  margin-top: -0.875px;
+  border-radius: 1px;
+  background: currentcolor;
+  content: "";
+  transition: transform 460ms var(--ease-out-expo);
+}
+
+.lines::before {
+  transform: translateY(-3.5px);
+}
+
+.lines::after {
+  transform: translateY(3.5px);
+}
+
+.drawer[open] .lines::before {
+  transform: rotate(45deg);
+}
+
+.drawer[open] .lines::after {
+  transform: rotate(-45deg);
+}
+
+@media (hover: hover) {
+  button:hover > .lines::before {
+    transform: translateY(-2px);
+  }
+
+  button:hover > .lines::after {
+    transform: translateY(2px);
+  }
+
+  .drawer[open] .close:hover .lines::before {
+    transform: rotate(135deg);
+  }
+
+  .drawer[open] .close:hover .lines::after {
+    transform: rotate(45deg);
+  }
+}
+
+.drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(600px, 100vw);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  color: var(--text);
+  background: var(--background);
+  transform: translateX(100%);
+  transition:
+    transform 380ms cubic-bezier(0.5, 0, 0.2, 1),
+    overlay 380ms allow-discrete,
+    display 380ms allow-discrete;
+}
+
+.drawer[open] {
+  transform: none;
+  transition-duration: 620ms;
+  transition-timing-function: var(--ease-out-expo);
+}
+
+.drawer::backdrop {
+  background: rgb(0 0 0 / 0.5);
+  opacity: 0;
+  transition:
+    opacity 380ms var(--ease-standard),
+    overlay 380ms allow-discrete,
+    display 380ms allow-discrete;
+}
+
+.drawer[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  .drawer[open] {
+    transform: translateX(100%);
+  }
+
+  .drawer[open]::backdrop {
+    opacity: 0;
+  }
+
+  .drawer[open] .lines::before {
+    transform: translateY(-3.5px);
+  }
+
+  .drawer[open] .lines::after {
+    transform: translateY(3.5px);
+  }
+}
+
+/* The page behind holds still. */
+html:has(.drawer[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+.panel {
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 48px;
+  padding: 112px clamp(24px, 3vw, 48px) 32px;
+}
+
+.pages {
+  display: grid;
+  gap: 4px;
+}
+
+.pages li {
+  overflow: clip;
+  overflow-clip-margin: 4px;
+}
+
+.pages a {
+  display: block;
+  width: fit-content;
+  padding-block: 0.06em 0.1em;
+  font-family: var(--font-display);
+  font-size: clamp(38px, min(9.4svh, 14vw), 88px);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 1;
+  transition:
+    color 180ms var(--ease-standard),
+    translate 420ms var(--ease-out-expo);
+}
+
+.pages a[aria-current="page"] {
+  color: var(--muted);
+}
+
+@media (hover: hover) {
+  .pages:has(a:hover) a:not(:hover) {
+    color: var(--muted);
+  }
+
+  .pages a:hover {
+    translate: 14px 0;
+  }
+}
+
+.foot {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+}
+
+.maya {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: clamp(19px, 1.6vw, 24px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.maya svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+  transition: transform 220ms var(--ease-out);
+}
+
+.maya:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.email {
+  font-size: clamp(19px, 1.6vw, 24px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.footRow {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.footRow ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  color: var(--subtle);
+  font-size: 16px;
+}
+
+.email:hover,
+.footRow a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+/* The page names come up in turn behind the drawer's edge. */
+@media (prefers-reduced-motion: no-preference) {
+  .drawer[open] .pages a {
+    animation: rise 760ms var(--ease-out-expo) backwards;
+  }
+
+  .drawer[open] li:nth-child(1) a {
+    animation-delay: 120ms;
+  }
+
+  .drawer[open] li:nth-child(2) a {
+    animation-delay: 170ms;
+  }
+
+  .drawer[open] li:nth-child(3) a {
+    animation-delay: 220ms;
+  }
+
+  .drawer[open] li:nth-child(4) a {
+    animation-delay: 270ms;
+  }
+
+  .drawer[open] .foot {
+    animation: appear 500ms var(--ease-standard) 380ms backwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer,
+  .drawer::backdrop,
+  .lines::before,
+  .lines::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(110%);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 680px) {
+  .panel {
+    padding-top: 96px;
+  }
+}

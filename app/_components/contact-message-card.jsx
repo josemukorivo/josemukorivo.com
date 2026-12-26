@@ -120,7 +120,7 @@ export function ContactMessageCard({ output, preview = false }) {
           "expired-callback": () => setTurnstileToken(""),
           sitekey: siteKey,
           size: "flexible",
-          theme: "auto"
+          theme: "light"
         });
       })
       .catch(() => {

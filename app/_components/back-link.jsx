@@ -3,7 +3,7 @@ import Link from "next/link";
 export function BackLink({ href, label }) {
   return (
     <Link
-      className="group inline-flex w-fit items-center gap-2 bg-none font-serif text-lg font-medium italic leading-[1.2] text-ink max-[680px]:text-[17px]"
+      className="group inline-flex w-fit items-center gap-2 bg-none text-base font-medium leading-[1.2] text-ink max-[680px]:text-[17px]"
       href={href}
     >
       <svg

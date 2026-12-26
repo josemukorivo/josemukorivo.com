@@ -10,6 +10,7 @@ const publicPages = [
 ];
 const machineReadableFiles = [
   "/llms.txt",
+  "/llms-full.txt",
   "/sitemap.xml",
   "/robots.txt",
   "/feed.xml",
@@ -37,6 +38,23 @@ function assertHtmlVary(response) {
   assert.match(vary, /(?:^|,\s*)accept-encoding(?:,|$)/);
 }
 
+/** What search engines need from every page, readable without scripts. */
+function assertSearchBasics(html, pathname) {
+  const title = html.match(/<title>(.*?)<\/title>/)?.[1] ?? "";
+  const heading = html.match(/<h1\b[\s\S]*?<\/h1>/)?.[0] ?? "";
+  const headingText = heading.replace(/<[^>]+>/g, "").trim();
+
+  assert.match(title, /Joseph Mukorivo/, `${pathname} title names Joseph`);
+  assert.match(html, /<link rel="canonical"/, `${pathname} canonical`);
+  assert.match(html, /<meta name="description"/, `${pathname} description`);
+  assert.match(html, /property="og:image"/, `${pathname} share image`);
+  assert.doesNotMatch(
+    headingText,
+    /^(.+?)\s*\1$/,
+    `${pathname} heading is written once`
+  );
+}
+
 const results = [];
 
 for (const pathname of publicPages) {
@@ -51,6 +69,7 @@ for (const pathname of publicPages) {
     /^text\/html/
   );
   assertHtmlVary(htmlResponse);
+  assertSearchBasics(html, pathname);
 
   const markdownResponse = await fetch(`${baseUrl}${pathname}`, {
     headers: { Accept: "text/markdown, text/html;q=0.8" }

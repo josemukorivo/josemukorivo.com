@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { appendVary, preferredRepresentation } from "../lib/accept.js";
-import { LLMS_TXT } from "../lib/llms-txt.js";
+import { createLlmsTxt } from "../lib/llms-txt.js";
 
 test("defaults browser and wildcard requests to HTML", () => {
   assert.equal(preferredRepresentation(null), "text/html");
@@ -48,9 +48,18 @@ test("adds cache variation fields without removing existing fields", () => {
 });
 
 test("llms.txt follows the required orientation format", () => {
-  assert.match(LLMS_TXT, /^# Joseph Mukorivo\n\n>/);
-  assert.match(LLMS_TXT, /## When to use this site/);
-  assert.match(LLMS_TXT, /## How agents should call this site/);
-  assert.match(LLMS_TXT, /Accept: text\/markdown/);
-  assert.match(LLMS_TXT, /https:\/\/www\.josemukorivo\.com\/sitemap\.xml/);
+  const llmsTxt = createLlmsTxt([
+    { description: "About a thing.", slug: "a-thing", title: "A Thing" }
+  ]);
+
+  assert.match(llmsTxt, /^# Joseph Mukorivo\n\n>/);
+  assert.match(llmsTxt, /## When to use this site/);
+  assert.match(llmsTxt, /## How agents should call this site/);
+  assert.match(llmsTxt, /Accept: text\/markdown/);
+  assert.match(llmsTxt, /https:\/\/www\.josemukorivo\.com\/sitemap\.xml/);
+  assert.match(llmsTxt, /https:\/\/www\.josemukorivo\.com\/llms-full\.txt/);
+  assert.match(
+    llmsTxt,
+    /- \[A Thing\]\(https:\/\/www\.josemukorivo\.com\/blog\/a-thing\): About a thing\./
+  );
 });

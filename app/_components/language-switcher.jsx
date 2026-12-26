@@ -159,12 +159,12 @@ export function LanguageSwitcher({ locale, messages }) {
     : LOCALE_DETAILS[locale].flag;
 
   return (
-    <div className="language-switcher" ref={containerRef}>
+    <div className="language-switcher relative" ref={containerRef}>
       <button
         aria-controls={menuId}
         aria-expanded={open}
         aria-haspopup="listbox"
-        className="language-switcher-trigger"
+        className="language-switcher-trigger inline-flex min-h-8 cursor-pointer items-center gap-1.5 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4"
         data-suggests-shona={showsShonaPrompt ? "true" : undefined}
         onClick={() => {
           setOpen((currentOpen) => {
@@ -184,9 +184,16 @@ export function LanguageSwitcher({ locale, messages }) {
         type="button"
       >
         <span>
-          <span aria-hidden="true">{triggerFlag}</span> {triggerLabel}
+          <span aria-hidden="true" className="mr-1">{triggerFlag}</span>{" "}
+          {triggerLabel}
         </span>
-        <svg aria-hidden="true" viewBox="0 0 12 12">
+        <svg
+          aria-hidden="true"
+          className={`size-3 fill-none stroke-current stroke-[1.35] transition-transform duration-200 ${open ? "" : "rotate-180"}`}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          viewBox="0 0 12 12"
+        >
           <path d="m2.5 4.5 3.5 3 3.5-3" />
         </svg>
       </button>
@@ -194,19 +201,19 @@ export function LanguageSwitcher({ locale, messages }) {
       {open ? (
         <div
           aria-label={messages.switchLanguage}
-          className="language-switcher-menu"
+          className="absolute bottom-full -left-3 z-10 mb-2.5 grid w-52 origin-bottom-left gap-0.5 rounded-md bg-[color-mix(in_srgb,var(--background)_88%,#000)] p-1.5 text-[15px] text-(--text) shadow-[0_16px_48px_-12px_rgb(0_0_0/0.45)] transition-[opacity,scale] duration-200 ease-out-expo starting:scale-95 starting:opacity-0"
           id={menuId}
           role="listbox"
         >
           {showsShonaPrompt ? (
-            <span className="language-switcher-note">
+            <span className="px-2.5 pt-1.5 pb-1 text-[13px] text-(--subtle)">
               {messages.shonaSuggestion}
             </span>
           ) : null}
           {LOCALES.map((optionLocale) => (
             <button
               aria-selected={optionLocale === locale}
-              className="language-switcher-option"
+              className="flex min-h-10 w-full cursor-pointer items-center justify-between gap-3 rounded-sm px-2.5 text-left transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:-outline-offset-2 data-active:bg-white/14 data-active:font-medium"
               data-active={optionLocale === locale ? "true" : undefined}
               key={optionLocale}
               lang={LOCALE_DETAILS[optionLocale].htmlLang}
@@ -215,13 +222,19 @@ export function LanguageSwitcher({ locale, messages }) {
               type="button"
             >
               <span>
-                <span aria-hidden="true">
+                <span aria-hidden="true" className="mr-1.5">
                   {LOCALE_DETAILS[optionLocale].flag}
                 </span>{" "}
                 {LOCALE_DETAILS[optionLocale].label}
               </span>
               {optionLocale === locale ? (
-                <svg aria-hidden="true" viewBox="0 0 16 16">
+                <svg
+                  aria-hidden="true"
+                  className="size-4 fill-none stroke-current stroke-[1.5]"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  viewBox="0 0 16 16"
+                >
                   <path d="m3.5 8.3 2.7 2.6 6.3-6" />
                 </svg>
               ) : null}

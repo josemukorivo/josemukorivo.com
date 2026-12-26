@@ -9,6 +9,7 @@
     "start": "next start",
     "lint": "eslint .",
     "test": "node --test",
+    "build:resume": "node scripts/build-resume.mjs",
     "verify:agent-readiness": "node scripts/verify-agent-readiness.mjs"
   },
   "dependencies": {

@@ -1,0 +1,13 @@
+/* Offsets inside are measured from here. */
+.lively {
+  position: relative;
+}
+
+.word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.letter {
+  display: inline-block;
+}

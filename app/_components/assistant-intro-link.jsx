@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import { requestPortfolioAssistantOpen } from "./assistant-events";
-import { HandDrawnArrowIcon } from "./hand-drawn-icon";
+import { IconArrow } from "./site-icon";
 import { localizePath } from "../../lib/i18n-config";
 
 function AssistantArrow() {
-  return <HandDrawnArrowIcon />;
+  return <IconArrow />;
 }
 
 export function AssistantIntroLink({ children, locale = "en" }) {

@@ -13,8 +13,8 @@ export default function manifest() {
     start_url: "/",
     scope: "/",
     display: "minimal-ui",
-    background_color: "#fdfdfc",
-    theme_color: "#fdfdfc",
+    background_color: "#f6f6f6",
+    theme_color: "#f6f6f6",
     lang: "en",
     icons: [
       {

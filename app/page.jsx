@@ -1,20 +1,13 @@
 import { Suspense } from "react";
 
-import { AssistantIntroLink } from "./_components/assistant-intro-link";
-import { ExperienceTimeline } from "./_components/experience-timeline";
-import {
-  GitHubContributions,
-  GitHubContributionsFallback
-} from "./_components/github-contributions";
-import { HandwrittenReplacement } from "./_components/handwritten-edit";
-import { InlineLink } from "./_components/inline-link";
+import { Activity, ActivityFallback } from "./_components/home/activity";
+import { ArticleIndex } from "./_components/home/article-index";
+import { Experience } from "./_components/home/experience";
+import { Hero } from "./_components/home/hero";
+import styles from "./_components/home/home.module.css";
+import { Section, SitePage } from "./_components/home/site-page";
+import { Work } from "./_components/home/work";
 import { JsonLd } from "./_components/json-ld";
-import { PageSection } from "./_components/page-section";
-import { PageShell } from "./_components/page-shell";
-import { SelectedWork } from "./_components/selected-work";
-import { SiteFooter } from "./_components/site-footer";
-import { SiteHeader } from "./_components/site-header";
-import { WritingList } from "./_components/writing-list";
 import { localizePath } from "../lib/i18n-config";
 import { getMessages, getRequestLocale } from "../lib/i18n-server";
 import { projects } from "../lib/projects";
@@ -30,8 +23,6 @@ import {
   WEBSITE_ID,
   absoluteUrl
 } from "../lib/site";
-
-const RESUME_URL = "/joseph-mukorivo-ai-product-engineer-resume.pdf";
 
 const writing = [
   {
@@ -169,8 +160,7 @@ export async function generateMetadata() {
   const messages = getMessages(locale);
 
   return createPageMetadata({
-    title: messages.headerRole,
-    socialTitle: `Joseph Mukorivo — ${messages.headerRole}`,
+    title: `${SITE_NAME} — ${messages.headerRole}`,
     description: messages.home.introLocation,
     path: localizePath("/", locale),
     locale
@@ -188,131 +178,64 @@ export default async function Home() {
   const localizedProjects = projects.map((project) => ({
     ...project,
     meta: messages.projects.items[project.id]?.meta ?? project.domain,
-    shortDescription:
-      messages.projects.items[project.id]?.short ?? project.shortDescription
+    text:
+      messages.projects.items[project.id]?.description ?? project.description
   }));
 
   return (
-    <PageShell>
+    <SitePage isHome locale={locale} messages={messages}>
       <JsonLd data={createHomepageSchema(locale)} />
-      <SiteHeader
-        resumeHref={RESUME_URL}
-        socialLabels={home.socialLinks}
-        title={messages.headerRole}
-      />
+      <Hero home={home} locale={locale} />
 
-      <article className="mt-14 max-[640px]:mt-10" id="top">
-        <div className="reveal-intro max-w-[600px]">
-          <div className="intro-copy leading-[1.75] [&>p+p]:mt-6">
-            <p className="intro-reveal-item">
-              {home.introLead} {home.introProgress}{" "}
-              {home.currentWorkPrefix} Art Circles
-              {home.currentWorkCompanySuffix ?? ","} {home.currentWorkFounder}{" "}
-              <InlineLink
-                className="identity-link"
-                href="https://complexus.tech"
-              >
-                Complexus
-              </InlineLink>{" "}
-              {home.currentWorkJoin}{" "}
-              <InlineLink
-                className="identity-link"
-                href="https://www.fortyone.app"
-              >
-                FortyOne
-              </InlineLink>
-              {home.currentWorkEnd ?? "."} {home.currentWorkAfter}
-            </p>
-            <p className="intro-reveal-item">
-              {home.careEdit ? (
-                <>
-                  {home.carePrefix}{" "}
-                  <HandwrittenReplacement
-                    correction={home.careEdit.correction}
-                    draft={home.careEdit.draft}
-                  />
-                  <span aria-hidden="true"> 😂</span>
-                  {home.careAfter}
-                </>
-              ) : (
-                home.care
-              )}{" "}
-              <span className="assistant-intro-copy">
-                <AssistantIntroLink locale={locale}>
-                  {home.askMaya}
-                </AssistantIntroLink>{" "}
-                {home.askMayaAfter}
-              </span>
-            </p>
-          </div>
+      <Section
+        id="work"
+        link={{
+          href: localizePath("/projects", locale),
+          label: home.allProjects
+        }}
+        title={home.sections.projects}
+      >
+        <Work
+          labels={{
+          copyLink: messages.projects.copyLink,
+          explore: messages.projects.explore,
+          linkCopied: messages.projects.linkCopied,
+          openTab: messages.projects.openTab,
+          reload: messages.projects.reload
+        }}
+          projects={localizedProjects}
+        />
+      </Section>
+
+      <Section id="experience" title={home.sections.experience}>
+        <Experience items={home.experienceItems} />
+      </Section>
+
+      <Section title={home.sections.education}>
+        <div className={styles.education}>
+          <p>
+            <strong>{home.mba}</strong>, {home.mbaAfter}
+          </p>
+          <p>
+            {home.degreePrefix} <strong>{home.degree}</strong>{" "}
+            {home.degreeAfter}
+          </p>
         </div>
+      </Section>
 
-        <PageSection
-          id="activity"
-          sketch="data"
-          sketchTone="primary"
-          title={home.sections.activity}
-        >
-          <Suspense
-            fallback={<GitHubContributionsFallback messages={home.github} />}
-          >
-            <GitHubContributions locale={locale} messages={home.github} />
-          </Suspense>
-        </PageSection>
+      <Section id="activity" title={home.sections.activity}>
+        <Suspense fallback={<ActivityFallback messages={home.github} />}>
+          <Activity locale={locale} messages={home.github} />
+        </Suspense>
+      </Section>
 
-        <PageSection
-          id="experience"
-          title={home.sections.experience}
-        >
-          <ExperienceTimeline
-            items={home.experienceItems}
-            labels={home.experienceSlider}
-          />
-        </PageSection>
-
-        <PageSection title={home.sections.projects}>
-          <SelectedWork projects={localizedProjects} />
-          <p className="mt-[18px]">
-            <InlineLink href={localizePath("/projects", locale)}>
-              {home.allProjects}
-            </InlineLink>
-          </p>
-        </PageSection>
-
-        <PageSection
-          id="writing"
-          title={home.sections.writing}
-        >
-          <WritingList articles={localizedWriting} />
-          <p className="mt-[18px]">
-            <InlineLink href={localizePath("/blog", locale)}>
-              {home.allWriting}
-            </InlineLink>
-          </p>
-        </PageSection>
-
-        <PageSection title={home.sections.education}>
-          <div className="max-w-[600px] [&>p+p]:mt-6 [&_strong]:font-medium">
-            <p>
-              <span className="sketch-underline">
-                <strong>{home.mba}</strong>
-              </span>
-              ,{" "}
-              {home.mbaAfter}
-            </p>
-            <p>
-              {home.degreePrefix}{" "}
-              <span className="sketch-underline">
-                <strong>{home.degree}</strong>
-              </span>{" "}
-              {home.degreeAfter}
-            </p>
-          </div>
-        </PageSection>
-
-      </article>
-
-      <SiteFooter />
-    </PageShell>
+      <Section
+        id="writing"
+        link={{ href: localizePath("/blog", locale), label: home.allWriting }}
+        title={home.sections.writing}
+      >
+        <ArticleIndex articles={localizedWriting} />
+      </Section>
+    </SitePage>
   );
 }

@@ -1,7 +1,6 @@
-import { BackLink } from "../_components/back-link";
+import { ArticleArchive } from "../_components/home/article-index";
+import { PageIntro, SitePage } from "../_components/home/site-page";
 import { JsonLd } from "../_components/json-ld";
-import { PageShell } from "../_components/page-shell";
-import { WritingList } from "../_components/writing-list";
 import { getArticles } from "../../lib/blog";
 import { LOCALE_DETAILS, localizePath } from "../../lib/i18n-config";
 import { getMessages, getRequestLocale } from "../../lib/i18n-server";
@@ -45,12 +44,14 @@ export default async function BlogPage() {
   const messages = getMessages(locale);
   const articleDateFormatter = new Intl.DateTimeFormat(
     LOCALE_DETAILS[locale].htmlLang,
-    { month: "short", year: "numeric" }
+    { day: "numeric", month: "short" }
   );
   const writingItems = articles.map((article) => ({
     id: article.id,
     href: localizePath(`/blog/${article.slug}`, locale),
     title: article.title,
+    description: article.description,
+    year: new Date(article.publishedAt).getFullYear(),
     date: articleDateFormatter.format(new Date(article.publishedAt)),
     dateTime: article.publishedAt
   }));
@@ -98,44 +99,14 @@ export default async function BlogPage() {
   };
 
   return (
-    <PageShell variant="writing">
+    <SitePage locale={locale} messages={messages}>
       <JsonLd data={blogSchema} />
-
-      <header
-        className="grid grid-cols-[160px_minmax(0,1fr)] items-center gap-x-10 max-[680px]:grid-cols-1"
-        data-reveal="page-header"
-      >
-        <div data-reveal-item>
-          <BackLink
-            href={localizePath("/", locale)}
-            label={messages.navigation.home}
-          />
-        </div>
-        <div
-          className="reveal-page-heading max-[680px]:mt-10"
-          data-reveal-item
-        >
-          <h1 className="text-base font-medium leading-6">
-            {messages.writing.title}
-          </h1>
-        </div>
-      </header>
-
-      <section
-        className="ml-[200px] mt-[72px] max-w-[640px] max-[680px]:ml-0 max-[680px]:mt-12 max-[680px]:max-w-none"
-        data-reveal="writing-list"
-      >
-        {articles.length > 0 ? (
-          <WritingList articles={writingItems} revealItems />
-        ) : (
-          <p
-            className="border-y border-rule py-12 text-subtle"
-            data-reveal-item
-          >
-            {messages.writing.empty}
-          </p>
-        )}
-      </section>
-    </PageShell>
+      <PageIntro title={messages.writing.title} />
+      {articles.length > 0 ? (
+        <ArticleArchive articles={writingItems} />
+      ) : (
+        <p>{messages.writing.empty}</p>
+      )}
+    </SitePage>
   );
 }

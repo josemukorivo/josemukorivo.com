@@ -1,0 +1,1220 @@
+/*
+ * Black, white and grey, one blue, one typeface. The products bring the rest of
+ * the colour. The engraved portrait is the only thing drawn in lines.
+ */
+
+.page {
+  position: relative;
+  overflow-x: clip;
+  padding-inline: var(--page-pad);
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+/* Shared type */
+
+.statement,
+.nowLead,
+.sectionHead h2,
+.project :is(h2, h3),
+.job h3,
+.article :is(h2, h3),
+.endEmail,
+.introTitle,
+.activityReadout strong {
+  font-family: var(--font-display);
+  font-weight: 500;
+}
+
+/* One quiet pattern: a dot grid, shared by the blue scenes and FortyOne. */
+.hero::before,
+.end::before,
+.project[data-project="fortyone"]::before {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, var(--dot) 1px, transparent 1.5px) 0 0 / 26px 26px;
+  content: "";
+  pointer-events: none;
+}
+
+.hero::before {
+  /* Starts below the header, so its links stay on plain colour. */
+  top: 78px;
+  --dot: rgb(255 255 255 / 0.3);
+
+  mask-image: linear-gradient(200deg, #000 10%, transparent 62%);
+}
+
+.end::before {
+  --dot: rgb(255 255 255 / 0.3);
+
+  mask-image: linear-gradient(to bottom, #000, transparent 72%);
+}
+
+.project[data-project="fortyone"]::before {
+  --dot: color-mix(in srgb, var(--on-ground) 20%, transparent);
+
+  mask-image: linear-gradient(to bottom, transparent 8%, #000 60%);
+}
+
+/* Hero */
+
+.hero {
+  position: relative;
+  display: grid;
+  overflow: clip;
+  min-height: clamp(640px, 100svh, 1200px);
+  grid-template-columns: minmax(0, 1fr);
+  align-content: end;
+  gap: clamp(24px, 4svh, 48px);
+  margin-inline: calc(var(--page-pad) * -1);
+  padding: 104px var(--page-pad) clamp(32px, 6svh, 64px);
+  background: var(--background);
+}
+
+/* Quiets the lines behind the words. */
+.hero::after {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, var(--background) 4%, transparent 62%),
+    linear-gradient(
+      62deg,
+      var(--background) 18%,
+      color-mix(in srgb, var(--background) 50%, transparent) 42%,
+      transparent 60%
+    );
+  content: "";
+  pointer-events: none;
+}
+
+.engraving {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Marks where the portrait goes; the canvas draws it. */
+.figure {
+  --figure-width: min(74vw, 120svh, 1400px);
+
+  position: absolute;
+  /* Low enough on tall, narrow windows that the figure still meets the edge. */
+  top: max(3%, 100% - var(--figure-width) * 1.2);
+  right: calc(var(--figure-width) * -0.13);
+  width: var(--figure-width);
+  aspect-ratio: 4 / 5;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  pointer-events: none;
+}
+
+.figure[data-fallback] {
+  background-image: url("/assets/joseph-plate.webp");
+}
+
+.statement {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  margin-left: -0.05em;
+  font-size: min(27svh, 92vw / (var(--letters) * 0.5), 340px);
+  letter-spacing: -0.055em;
+  line-height: 0.96;
+  white-space: nowrap;
+}
+
+.swap {
+  display: grid;
+}
+
+.line,
+.swap > span {
+  /* Slack keeps accents, tails and swelling letters inside the clip. */
+  clip-path: inset(-20% -8% -30% -8%);
+}
+
+.swap > span {
+  grid-area: 1 / 1;
+}
+
+.swapDraft {
+  justify-self: start;
+  color: var(--accent);
+  visibility: hidden;
+}
+
+.swapDraft > span {
+  display: inline-block;
+  white-space: pre;
+}
+
+.swapDraft > span::before {
+  content: attr(data-draft);
+}
+
+/* Letters roll up into place; then the draft rolls out and the truth rolls in. */
+@media (prefers-reduced-motion: no-preference) {
+  .line [data-letter],
+  .swapDraft > span {
+    animation: letter-in 900ms var(--ease-out-expo) calc(60ms + var(--i) * 26ms) backwards;
+  }
+
+  .swapDraft {
+    animation: draft-shown 1900ms step-end both;
+  }
+
+  .swapDraft > span {
+    animation:
+      letter-in 900ms var(--ease-out-expo) calc(200ms + var(--i) * 26ms) backwards,
+      letter-out 520ms cubic-bezier(0.6, 0, 0.8, 0.2) calc(1150ms + var(--i) * 24ms) forwards;
+  }
+
+  .swapFinal [data-letter] {
+    animation: letter-in 900ms var(--ease-out-expo) calc(1420ms + var(--i) * 30ms) backwards;
+  }
+}
+
+/* The letters' own transform is left free to follow the pointer. */
+@keyframes letter-in {
+  from {
+    translate: 0 1.35em;
+  }
+}
+
+@keyframes letter-out {
+  to {
+    translate: 0 -1.25em;
+  }
+}
+
+@keyframes draft-shown {
+  from {
+    visibility: visible;
+  }
+
+  to {
+    visibility: hidden;
+  }
+}
+
+/* The words beneath follow the greeting. */
+@media (prefers-reduced-motion: no-preference) {
+  .heroCopy > p {
+    animation: copy-in 800ms var(--ease-out-expo) 520ms both;
+  }
+
+  .heroCopy > p + p {
+    animation-delay: 600ms;
+  }
+
+  /* Scrolling away, the portrait falls behind the words. */
+  @supports (animation-timeline: view()) {
+    .hero {
+      view-timeline: --hero block;
+    }
+
+    .engraving {
+      animation: drift linear both;
+      animation-range: exit 0% exit 100%;
+      animation-timeline: --hero;
+    }
+  }
+}
+
+@keyframes copy-in {
+  from {
+    transform: translateY(18px);
+    opacity: 0;
+  }
+}
+
+@keyframes drift {
+  to {
+    transform: translateY(16%);
+  }
+}
+
+.heroCopy {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: min(430px, 36vw);
+  gap: 12px;
+  color: var(--subtle);
+}
+
+/* The sentence comes up word by word as it is scrolled into reading height. */
+.now {
+  padding-top: clamp(88px, 11vw, 176px);
+}
+
+.nowLead {
+  max-width: 13em;
+  font-size: clamp(38px, 6.6vw, 120px);
+  letter-spacing: -0.05em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.nowText {
+  width: min(520px, 100%);
+  margin: clamp(32px, 4vw, 64px) 0 0 auto;
+  color: var(--subtle);
+  font-size: clamp(17px, 1.35vw, 21px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .nowLead {
+      view-timeline: --lead block;
+    }
+
+    .nowLead span {
+      animation: word-in linear both;
+      animation-range: cover calc(12% + var(--at) * 26%) cover calc(22% + var(--at) * 26%);
+      animation-timeline: --lead;
+    }
+  }
+}
+
+@keyframes word-in {
+  from {
+    opacity: 0.14;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.socialRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin-top: 20px;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.socialRow a,
+.sectionHead a {
+  text-decoration: underline;
+  text-decoration-color: var(--hairline-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  transition: text-decoration-color 160ms var(--ease-standard);
+}
+
+.socialRow a:hover,
+.sectionHead a:hover {
+  text-decoration-color: currentcolor;
+}
+
+/* Sections */
+
+.section {
+  padding-top: clamp(96px, 11vw, 176px);
+}
+
+.sectionHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-bottom: clamp(24px, 3vw, 48px);
+}
+
+.sectionHead h2 {
+  font-size: clamp(34px, 4.4vw, 76px);
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+/* Headings come up from behind their own baseline. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .sectionHead {
+      view-timeline: --head block;
+    }
+
+    .sectionHead h2 {
+      animation: heading-in linear both;
+      animation-range: entry 40% cover 24%;
+      animation-timeline: --head;
+    }
+  }
+}
+
+@keyframes heading-in {
+  from {
+    clip-path: inset(-10% -5% 100% -5%);
+    transform: translateY(0.8em);
+  }
+
+  to {
+    clip-path: inset(-10% -5% -25% -5%);
+    transform: none;
+  }
+}
+
+.sectionHead a {
+  flex: none;
+  font-weight: 500;
+}
+
+/* Work */
+
+.work {
+  margin-inline: calc(var(--page-pad) * -1);
+}
+
+.project {
+  position: relative;
+  --ground: var(--stage);
+  --on-ground: var(--text);
+
+  padding: clamp(40px, 5vw, 88px) var(--page-pad) clamp(40px, 5vw, 88px);
+  color: var(--on-ground);
+  background: var(--ground);
+}
+
+.project[data-project="findable"] {
+  --ground: #fff;
+}
+
+.project[data-project="config"] {
+  --ground: var(--stage-deep);
+  --on-ground: #f2f2f2;
+}
+
+.projectHead,
+.stage {
+  position: relative;
+}
+
+.projectHead {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: start;
+  gap: 16px clamp(28px, 4vw, 72px);
+  margin-bottom: clamp(28px, 4vw, 64px);
+}
+
+.project :is(h2, h3) {
+  margin: -0.12em 0 0 -0.04em;
+  font-size: clamp(48px, 7.4vw, 132px);
+  letter-spacing: -0.055em;
+  line-height: 1;
+}
+
+.projectCopy {
+  font-size: clamp(17px, 1.3vw, 20px);
+  text-wrap: pretty;
+}
+
+.projectMeta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 24px;
+  margin-top: 16px;
+}
+
+.projectMeta a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentcolor 45%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+.projectMeta a:hover {
+  text-decoration-color: currentcolor;
+}
+
+.project :is(a, button):focus-visible {
+  outline: 2px solid var(--on-ground);
+  outline-offset: 4px;
+}
+
+/* The name rises and the product settles into place as they arrive. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .projectHead {
+      view-timeline: --project block;
+    }
+
+    .projectHead :is(h2, h3) {
+      animation: heading-in linear both;
+      animation-range: entry 20% cover 26%;
+      animation-timeline: --project;
+    }
+
+    .stage {
+      animation: stage-in linear both;
+      animation-range: entry 0% entry 75%;
+      animation-timeline: view();
+      transform-origin: 50% 0;
+      /* Moved as one layer, so the live page is not redrawn at every size. */
+      will-change: transform;
+    }
+  }
+}
+
+@keyframes stage-in {
+  from {
+    transform: translateY(72px) scale(0.9);
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+/* Config: what goes in, what you write, what you get */
+
+.example {
+  display: grid;
+  grid-template-columns: auto auto auto;
+  justify-content: space-between;
+  gap: 40px clamp(32px, 5vw, 96px);
+  padding-top: clamp(20px, 2.4vw, 36px);
+  border-top: 1px solid rgb(255 255 255 / 0.22);
+}
+
+.example figcaption {
+  margin-bottom: 20px;
+  color: #a3a3a3;
+}
+
+.example pre {
+  overflow-x: auto;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: clamp(14px, 1.45vw, 23px);
+  line-height: 1.65;
+}
+
+.example code {
+  font: inherit;
+}
+
+.codeQuiet {
+  color: #a3a3a3;
+}
+
+.example [data-field] {
+  transition: opacity 180ms var(--ease-standard);
+}
+
+.example [data-field="host"] {
+  color: #9db0ff;
+}
+
+.example [data-field="port"] {
+  color: #ff9d6b;
+}
+
+/* The setting travels from the file, to the code, to the value. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .example {
+      view-timeline: --example block;
+    }
+
+    .example figure {
+      animation: column-in linear both;
+      animation-range: cover 14% cover 32%;
+      animation-timeline: --example;
+    }
+
+    .example figure:nth-child(2) {
+      animation-range: cover 20% cover 38%;
+    }
+
+    .example figure:nth-child(3) {
+      animation-range: cover 26% cover 44%;
+    }
+  }
+}
+
+@keyframes column-in {
+  from {
+    transform: translateX(-32px);
+    opacity: 0;
+  }
+}
+
+/* Pointing at a setting follows it from the file to the value. */
+@media (hover: hover) {
+  .example:has([data-field="host"]:hover) [data-field="port"],
+  .example:has([data-field="port"]:hover) [data-field="host"] {
+    opacity: 0.3;
+  }
+}
+
+/* Experience: a staircase, each step as long as the job */
+
+.career {
+  position: relative;
+}
+
+.job {
+  display: grid;
+  grid-template-columns: var(--from) var(--length) minmax(0, 1fr);
+  align-items: stretch;
+}
+
+.step {
+  position: relative;
+  display: grid;
+  min-height: clamp(96px, 8.6vw, 156px);
+  place-items: center;
+  padding: 10px;
+  color: var(--background);
+  grid-area: 1 / 2;
+}
+
+.step::before {
+  position: absolute;
+  inset: 0;
+  background: var(--text);
+  content: "";
+  transform-origin: 0 50%;
+  transition: background-color 220ms var(--ease-standard);
+}
+
+/* The company's mark, cut out of the step in one colour. */
+.logo {
+  position: relative;
+  width: min(100%, var(--logo-width) * var(--logo-size, 1));
+  aspect-ratio: var(--logo-ratio);
+  background: currentcolor;
+  mask: var(--logo) center / contain no-repeat;
+}
+
+@media (min-width: 1440px) {
+  .logo {
+    --logo-size: 1.2;
+  }
+}
+
+.job[data-current] .step {
+  color: #fff;
+}
+
+.job[data-current] .step::before {
+  background: var(--accent-fill);
+}
+
+.jobText {
+  align-self: center;
+  padding-inline: clamp(16px, 1.8vw, 32px);
+  grid-area: 1 / 3;
+  transition: opacity 220ms var(--ease-standard);
+}
+
+.job[data-side="before"] .jobText {
+  grid-area: 1 / 1;
+  text-align: right;
+}
+
+.job h3 {
+  font-size: clamp(24px, 2.9vw, 50px);
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+}
+
+.job p {
+  line-height: 1.4;
+}
+
+.jobText p {
+  margin-top: 4px;
+}
+
+.jobPlace {
+  margin-left: 0.7em;
+  color: var(--muted);
+}
+
+.jobText .jobDate {
+  margin-top: 2px;
+  color: var(--muted);
+}
+
+/* The years sit under the steps, with a tick up to where each begins. */
+.years {
+  position: relative;
+  height: 28px;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.years span {
+  position: absolute;
+}
+
+@media (hover: hover) {
+  .career ol:has(.job:hover) .job:not(:hover) .jobText {
+    opacity: 0.32;
+  }
+
+  .career ol:has(.job:hover) .job:not(:hover) .step::before {
+    background: var(--bar);
+  }
+
+  .job:hover .step {
+    color: #fff;
+  }
+
+  .job:hover .step::before {
+    background: var(--accent-fill);
+  }
+}
+
+/* The steps are laid one after another as the section arrives. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .job {
+      view-timeline: --job block;
+    }
+
+    .step::before {
+      animation: step-in linear both;
+      animation-range: entry 10% cover 30%;
+      animation-timeline: --job;
+    }
+
+    .logo {
+      animation: logo-in linear both;
+      animation-range: cover 16% cover 34%;
+      animation-timeline: --job;
+    }
+
+    .jobText {
+      animation: step-text-in linear both;
+      animation-range: cover 14% cover 32%;
+      animation-timeline: --job;
+    }
+  }
+}
+
+@keyframes step-in {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+@keyframes logo-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes step-text-in {
+  from {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+}
+
+/* Activity */
+
+.activityReadout {
+  --number: clamp(56px, 7.4vw, 132px);
+
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: baseline;
+  gap: 18px;
+  /* Shares a line with the heading. */
+  margin: calc(var(--number) * -0.76 - clamp(24px, 3vw, 48px)) 0 clamp(28px, 4vw, 64px);
+  color: var(--muted);
+}
+
+.activityReadout strong {
+  min-width: 1.8em;
+  color: var(--text);
+  font-size: var(--number);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.055em;
+  line-height: 0.8;
+  text-align: right;
+}
+
+.bars {
+  display: grid;
+  height: clamp(180px, 24vw, 420px);
+  align-items: end;
+  touch-action: pan-y;
+}
+
+.bars span {
+  height: max(var(--share), 2px);
+  margin-inline: 1px;
+  border-radius: 3px 3px 0 0;
+  background: color-mix(in srgb, var(--text) 20%, var(--background));
+  transition: background-color 140ms var(--ease-standard);
+}
+
+.bars span[data-shown] {
+  background: var(--accent);
+}
+
+@media (min-width: 861px) {
+  .bars span {
+    margin-inline: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .bars {
+      view-timeline: --bars block;
+    }
+
+    .bars span {
+      animation: bar-in linear both;
+      animation-range: cover calc(6% + var(--at) * 14%) cover calc(24% + var(--at) * 14%);
+      animation-timeline: --bars;
+      transform-origin: 50% 100%;
+    }
+  }
+}
+
+@keyframes bar-in {
+  from {
+    transform: scaleY(0);
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+.months {
+  display: grid;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.months span {
+  width: 0;
+  white-space: nowrap;
+}
+
+.activitySummary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 24px;
+  margin-top: 24px;
+  color: var(--subtle);
+}
+
+/* Writing */
+
+.article {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 32px;
+  padding-block: 22px;
+  border-top: 1px solid var(--hairline);
+}
+
+.article :is(h2, h3) {
+  font-size: clamp(22px, 2.5vw, 42px);
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.article time {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.article p {
+  max-width: 34em;
+  margin-top: -20px;
+  color: var(--subtle);
+  text-wrap: pretty;
+}
+
+/* The one being pointed at steps forward; the rest wait. */
+@media (hover: hover) {
+  .article :is(h2, h3, p) {
+    transition:
+      color 200ms var(--ease-standard),
+      transform 520ms var(--ease-out-expo);
+  }
+
+  .articles li {
+    transition: opacity 260ms var(--ease-standard);
+  }
+
+  .articles:has(li:hover) li:not(:hover) {
+    opacity: 0.42;
+  }
+
+  .article:hover :is(h2, h3) {
+    color: var(--accent);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .article:hover :is(h2, h3, p) {
+    transform: translateX(14px);
+  }
+}
+
+/* Rows are drawn in, line first. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .articles li {
+      animation: row-in linear both;
+      animation-range: entry 10% cover 18%;
+      animation-timeline: view();
+    }
+  }
+}
+
+@keyframes row-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.year {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  gap: clamp(24px, 4vw, 72px);
+  padding-bottom: clamp(48px, 6vw, 104px);
+}
+
+.year > h2 {
+  position: sticky;
+  top: 88px;
+  align-self: start;
+  padding-top: 18px;
+  font-family: var(--font-display);
+  font-size: clamp(34px, 4.4vw, 76px);
+  font-variant-numeric: lining-nums;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+/* Education */
+
+.education {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px clamp(32px, 5vw, 88px);
+  color: var(--subtle);
+}
+
+.education p {
+  max-width: 480px;
+  font-size: clamp(18px, 1.5vw, 21px);
+  text-wrap: pretty;
+}
+
+.education strong {
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* End */
+
+.end {
+  position: relative;
+  display: flex;
+  overflow: clip;
+  min-height: clamp(420px, 64svh, 760px);
+  flex-direction: column;
+  justify-content: flex-end;
+  margin: clamp(112px, 13vw, 208px) calc(var(--page-pad) * -1) 0;
+  padding: 72px var(--page-pad) 28px;
+  background: var(--background);
+}
+
+.endEmail {
+  position: relative;
+  width: fit-content;
+  margin: 0 0 clamp(20px, 3vw, 48px) -0.02em;
+  font-size: min((100vw - 2 * var(--page-pad)) / 10.8, 170px);
+  letter-spacing: -0.055em;
+  line-height: 1.1;
+  text-decoration: underline transparent;
+  text-decoration-thickness: 0.04em;
+  text-underline-offset: 0.12em;
+  transition: text-decoration-color 200ms var(--ease-standard);
+}
+
+.endEmail:hover {
+  text-decoration-color: currentcolor;
+}
+
+.endRow {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 40px;
+  color: var(--subtle);
+}
+
+.endRow .socialRow {
+  margin-top: 0;
+}
+
+.endName {
+  margin-left: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .end {
+      view-timeline: --end block;
+    }
+
+    .endEmail {
+      animation: heading-in linear both;
+      animation-range: entry 45% entry 95%;
+      animation-timeline: --end;
+    }
+  }
+}
+
+/* Projects and Writing pages */
+
+.intro {
+  display: grid;
+  grid-template-columns: auto minmax(0, 480px);
+  align-items: end;
+  justify-content: space-between;
+  gap: clamp(28px, 5vw, 80px);
+  padding: clamp(40px, 6vw, 96px) 0 clamp(40px, 5vw, 80px);
+}
+
+.introTitle {
+  margin-left: -0.03em;
+  font-size: clamp(60px, 11vw, 200px);
+  letter-spacing: -0.06em;
+  line-height: 0.95;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .introTitle {
+    clip-path: inset(-20% -8% -30% -8%);
+  }
+
+  .introTitle [data-letter] {
+    animation: letter-in 900ms var(--ease-out-expo) calc(60ms + var(--i) * 34ms) backwards;
+  }
+
+  .introText {
+    animation: copy-in 800ms var(--ease-out-expo) 420ms both;
+  }
+}
+
+.introText {
+  color: var(--subtle);
+  font-size: clamp(18px, 1.5vw, 21px);
+  text-wrap: pretty;
+}
+
+/* Small screens */
+
+@media (max-width: 860px) {
+  .intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 44px;
+  }
+
+  /* The words rise over the portrait's jacket. */
+  .hero {
+    min-height: 0;
+    align-content: start;
+    gap: 0;
+    padding: calc(70px + 122vw) var(--page-pad) 40px;
+  }
+
+  .hero::after {
+    background: linear-gradient(
+      to bottom,
+      transparent calc(70px + 74vw),
+      color-mix(in srgb, var(--background) 72%, transparent) calc(70px + 100vw),
+      var(--background) calc(70px + 138vw)
+    );
+  }
+
+  .statement {
+    margin-top: -0.62em;
+    font-size: min(170px, (100vw - 2 * var(--page-pad)) / (var(--letters) * 0.43));
+  }
+
+  .figure {
+    --figure-width: 150vw;
+
+    top: 50px;
+    right: auto;
+    left: calc(50% - 75vw);
+  }
+
+  .heroCopy {
+    width: auto;
+    max-width: 520px;
+    padding-top: 28px;
+  }
+
+  .education,
+  .year {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .year {
+    gap: 14px;
+  }
+
+  .year > h2 {
+    position: static;
+    padding-top: 0;
+  }
+
+  .projectHead {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .projectCopy {
+    max-width: 560px;
+  }
+
+  .project[data-project="fortyone"]::before {
+    mask-image: linear-gradient(to bottom, transparent 58%, #000 80%);
+  }
+
+  .example {
+    grid-template-columns: minmax(0, 1fr);
+    justify-content: stretch;
+  }
+
+  .activityReadout {
+    flex-direction: row;
+    margin-top: 0;
+  }
+
+  .activityReadout strong {
+    min-width: 0;
+    text-align: left;
+  }
+
+  /* Narrow screens keep the steps, with the mark and the words below each. */
+  .job {
+    padding-bottom: 36px;
+  }
+
+  .step {
+    min-height: 24px;
+    padding: 0;
+    grid-area: 1 / 1 / 2 / -1;
+  }
+
+  .step::before {
+    left: var(--from);
+    width: var(--length);
+  }
+
+  .logo,
+  .job[data-side="before"] .logo {
+    --logo-size: 0.86;
+
+    position: absolute;
+    top: calc(100% + 16px);
+    right: 0;
+    max-width: 34vw;
+    color: var(--text);
+  }
+
+  .jobText,
+  .job[data-side="before"] .jobText {
+    align-self: start;
+    padding: 14px 38vw 0 0;
+    grid-area: 2 / 1 / 3 / -1;
+    text-align: left;
+  }
+
+  .jobPlace {
+    display: block;
+    margin-left: 0;
+  }
+
+  .years {
+    display: none;
+  }
+
+  .end {
+    min-height: 92vw;
+  }
+
+  .endName {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .page {
+    font-size: 16px;
+  }
+
+  .months span:nth-child(even) {
+    visibility: hidden;
+  }
+
+  .article {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .article p {
+    order: 1;
+    margin-top: 4px;
+  }
+
+  .article time {
+    order: 2;
+  }
+}
+
+@media (max-width: 359px) {
+  .job h3 {
+    font-size: 20px;
+  }
+
+}

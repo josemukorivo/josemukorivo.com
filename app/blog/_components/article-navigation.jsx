@@ -2,39 +2,23 @@ import Link from "next/link";
 import { localizePath } from "../../../lib/i18n-config";
 import styles from "../article.module.css";
 
-function NavigationArrow({ direction }) {
-  return (
-    <svg
-      aria-hidden="true"
-      className={styles.articleNavigationArrow}
-      viewBox="0 0 18 18"
-    >
-      <path d={direction === "previous" ? "M11 4 6 9l5 5" : "m7 4 5 5-5 5"} />
-    </svg>
-  );
-}
-
 function ArticleNavigationLink({ article, direction, locale, messages }) {
   const isPrevious = direction === "previous";
 
   return (
     <Link
-      className={`${styles.articleNavigationLink} ${
-        isPrevious
-          ? styles.articleNavigationLinkPrevious
-          : styles.articleNavigationLinkNext
-      }`}
+      className={styles.moreLink}
+      data-direction={direction}
       href={localizePath(`/blog/${article.slug}`, locale)}
       rel={isPrevious ? "prev" : "next"}
     >
-      {isPrevious ? <NavigationArrow direction={direction} /> : null}
-      <span className={styles.articleNavigationCopy}>
-        <span className={styles.articleNavigationLabel}>
-          {isPrevious ? messages.previous : messages.next}
-        </span>
-        <span className={styles.articleNavigationTitle}>{article.title}</span>
+      <span className={styles.moreLabel}>
+        {isPrevious ? messages.previous : messages.next}
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d={isPrevious ? "M20 12H4m7-7-7 7 7 7" : "M4 12h16m-7-7 7 7-7 7"} />
+        </svg>
       </span>
-      {isPrevious ? null : <NavigationArrow direction={direction} />}
+      <span className={styles.moreTitle}>{article.title}</span>
     </Link>
   );
 }
@@ -57,7 +41,7 @@ export function ArticleNavigation({ articles, currentSlug, locale, messages }) {
   const nextArticle = articles[(currentIndex + 1) % articles.length];
 
   return (
-    <nav aria-label="More articles" className={styles.articleNavigation}>
+    <nav aria-label="More articles" className={styles.more}>
       <ArticleNavigationLink
         article={previousArticle}
         direction="previous"

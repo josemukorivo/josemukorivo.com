@@ -6,48 +6,22 @@
   overflow: hidden;
   border: 0;
   border-radius: var(--article-code-radius);
-  background: var(--code-background);
-}
-
-.figure::after,
-.trace::after,
-.tryMaya::after,
-.architectureNode::after,
-.architectureBranch::after,
-.tracePre::after {
-  position: absolute;
-  z-index: 2;
-  background-image: var(--content-sketch-frame);
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
-  content: "";
-  inset: 0;
-  pointer-events: none;
-}
-
-.figure {
-  overflow: hidden;
+  background: var(--stage);
 }
 
 .figureHeader {
   display: flex;
   margin: 0;
-  padding: 12px 14px;
+  padding: 20px 22px 4px;
   align-items: flex-start;
   flex-direction: column;
-  border: 0;
-  background-color: var(--code-header-background);
-  background-image: var(--content-sketch-rule);
-  background-position: left bottom;
-  background-repeat: no-repeat;
-  background-size: 100% 7px;
 }
 
 .figureTitle {
   color: var(--text);
-  font-size: 14px;
+  font-size: 19px;
   font-weight: 500;
-  letter-spacing: -0.012em;
+  letter-spacing: -0.02em;
   line-height: 1.4;
 }
 
@@ -68,38 +42,42 @@
   flex-direction: column;
   gap: 3px;
   border: 0;
-  border-radius: var(--article-inline-code-radius);
-  background: var(--code-header-background);
+  border-radius: var(--radius-md);
+  background: #fff;
   text-align: center;
 }
 
 .architectureNode[data-tone="visitor"] {
   border-radius: var(--article-code-radius);
-  background: var(--assistant-raised);
+  background: #fff;
 }
 
 .architectureNode[data-tone="model"] {
-  background: var(--assistant-raised);
+  background: var(--accent-fill);
+}
+
+.architectureNode[data-tone="model"] span {
+  color: #fff;
 }
 
 .architectureNode[data-tone="tools"] {
   width: min(100%, 330px);
   border-radius: var(--article-code-radius);
-  background: var(--assistant-raised);
+  background: #fff;
 }
 
 .nodeLabel {
   color: var(--text);
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 500;
   line-height: 1.35;
 }
 
 .nodeDetail {
   color: var(--text);
-  font-size: 12px;
-  line-height: 1.45;
-  opacity: 0.72;
+  font-size: 14px;
+  line-height: 1.4;
+  opacity: 0.76;
 }
 
 .splitConnector,
@@ -181,18 +159,15 @@
   flex-direction: column;
   border: 0;
   border-radius: var(--article-code-radius);
-  background: var(--code-header-background);
+  background: color-mix(in srgb, var(--text) 4%, transparent);
 }
 
 .branchLabel {
   margin-bottom: 12px;
   color: var(--text);
-  font-family: inherit;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 500;
-  letter-spacing: 0.02em;
   line-height: 1.4;
-  text-transform: uppercase;
 }
 
 .inlineConnector {
@@ -250,9 +225,8 @@
   z-index: 1;
   width: 9px;
   height: 9px;
-  border: 2px solid var(--background);
-  border-radius: 1px;
-  background: var(--text);
+  border-radius: 50%;
+  background: var(--accent);
   box-shadow: none;
   animation: timeline-pulse 4.2s ease-in-out infinite;
   animation-delay: calc(var(--stage-index) * 200ms);
@@ -260,21 +234,18 @@
 
 .timelineIndex {
   color: var(--text);
-  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  font-size: 10px;
-  letter-spacing: 0.06em;
-  opacity: 0.7;
+  display: none;
 }
 
 .timelineLabel {
   color: var(--text);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.4;
 }
 
 .trace {
   overflow: hidden;
-  background: var(--code-background);
+  background: var(--stage);
 }
 
 .traceSummary {
@@ -300,10 +271,7 @@
 .traceToggle {
   flex: 0 0 auto;
   color: var(--text);
-  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 16px;
 }
 
 .traceToggle::after {
@@ -317,11 +285,7 @@
 }
 
 .traceSteps {
-  border-top: 0;
-  background-image: var(--content-sketch-rule);
-  background-position: left top;
-  background-repeat: no-repeat;
-  background-size: 100% 7px;
+  border-top: 1px solid var(--hairline);
 }
 
 .traceStep {
@@ -332,20 +296,14 @@
 }
 
 .traceStep + .traceStep {
-  background-image: var(--content-sketch-rule);
-  background-position: left top;
-  background-repeat: no-repeat;
-  background-size: 100% 7px;
+  border-top: 1px solid var(--hairline);
 }
 
 .traceNumber,
 .traceLabel {
   color: var(--text);
-  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  font-size: 11px;
-  letter-spacing: 0.04em;
-  line-height: 1.55;
-  text-transform: uppercase;
+  font-size: 16px;
+  line-height: 1.5;
 }
 
 .traceNumber {
@@ -374,25 +332,26 @@
   overflow-x: auto;
   padding: 12px 14px;
   border-radius: var(--article-inline-code-radius);
-  background: var(--code-background);
+  background: #fff;
   color: var(--text);
   font-size: 13px;
   line-height: 1.6;
 }
 
 .traceResult {
-  color: var(--text);
-  font-size: 14px;
+  color: var(--subtle);
+  font-size: 16px;
   line-height: 1.6;
 }
 
 .tryMaya {
   display: flex;
-  padding: 20px;
+  padding: 26px 28px;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  background: var(--code-background);
+  color: var(--text);
+  background: var(--background);
 }
 
 .tryMaya > div {
@@ -403,7 +362,7 @@
 
 .tryMayaTitle {
   color: var(--text);
-  font-size: 16px;
+  font-size: 24px;
   font-weight: 500;
   letter-spacing: -0.012em;
 }
@@ -411,9 +370,9 @@
 .tryMayaCopy {
   max-width: 380px;
   color: var(--text);
-  font-size: 13px;
-  line-height: 1.55;
-  opacity: 0.76;
+  font-size: 16px;
+  line-height: 1.5;
+  opacity: 0.84;
 }
 
 .contactPreview {
@@ -430,7 +389,7 @@
 
 .tryMaya :global(.assistant-intro-link) {
   flex: 0 0 auto;
-  font-size: 14px;
+  font-size: 17px;
 }
 
 .generativeUiTabs {
@@ -440,14 +399,14 @@
 }
 
 .generativeUiTab {
-  min-height: 32px;
-  padding: 0 10px;
+  min-height: 38px;
+  padding: 0 14px;
   border: 0;
   border-radius: var(--article-inline-code-radius);
   color: var(--muted);
   background: transparent;
   font: inherit;
-  font-size: 13px;
+  font-size: 16px;
   cursor: pointer;
   transition:
     color 150ms var(--ease-standard),
@@ -457,10 +416,7 @@
 
 .generativeUiTab[aria-pressed="true"] {
   color: var(--text);
-  background-color: var(--assistant-raised);
-  background-image: var(--content-sketch-frame);
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
+  background-color: #fff;
 }
 
 .generativeUiTab:focus-visible {
@@ -491,66 +447,6 @@
   border-radius: 0;
 }
 
-:global(html[data-theme="light"]) .figure,
-:global(html[data-theme="light"]) .trace,
-:global(html[data-theme="light"]) .tryMaya {
-  background: color-mix(
-    in srgb,
-    var(--code-background) 72%,
-    var(--background)
-  );
-}
-
-:global(html[data-theme="light"]) .figureHeader,
-:global(html[data-theme="light"]) .architectureBranch {
-  background: color-mix(
-    in srgb,
-    var(--code-header-background) 70%,
-    var(--background)
-  );
-}
-
-:global(html[data-theme="light"]) .architectureNode,
-:global(html[data-theme="light"])
-  .contactPreview
-  :global(.assistant-contact-message) {
-  background: color-mix(
-    in srgb,
-    var(--assistant-raised) 68%,
-    var(--background)
-  );
-}
-
-:global(html[data-theme="dark"]) .figure,
-:global(html[data-theme="dark"]) .trace,
-:global(html[data-theme="dark"]) .tryMaya {
-  background: color-mix(
-    in srgb,
-    var(--code-background) 88%,
-    var(--background)
-  );
-}
-
-:global(html[data-theme="dark"]) .figureHeader,
-:global(html[data-theme="dark"]) .architectureBranch {
-  background: color-mix(
-    in srgb,
-    var(--code-header-background) 90%,
-    var(--background)
-  );
-}
-
-:global(html[data-theme="dark"]) .architectureNode,
-:global(html[data-theme="dark"])
-  .contactPreview
-  :global(.assistant-contact-message) {
-  background: color-mix(
-    in srgb,
-    var(--assistant-raised) 88%,
-    var(--background)
-  );
-}
-
 @keyframes timeline-pulse {
   0%,
   30%,
@@ -562,38 +458,6 @@
   12% {
     opacity: 1;
     transform: scale(1);
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  :global(html:not([data-theme])) .figure,
-  :global(html:not([data-theme])) .trace,
-  :global(html:not([data-theme])) .tryMaya {
-    background: color-mix(
-      in srgb,
-      var(--code-background) 88%,
-      var(--background)
-    );
-  }
-
-  :global(html:not([data-theme])) .figureHeader,
-  :global(html:not([data-theme])) .architectureBranch {
-    background: color-mix(
-      in srgb,
-      var(--code-header-background) 90%,
-      var(--background)
-    );
-  }
-
-  :global(html:not([data-theme])) .architectureNode,
-  :global(html:not([data-theme]))
-    .contactPreview
-    :global(.assistant-contact-message) {
-    background: color-mix(
-      in srgb,
-      var(--assistant-raised) 88%,
-      var(--background)
-    );
   }
 }
 

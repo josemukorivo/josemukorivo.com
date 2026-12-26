@@ -1,0 +1,124 @@
+.holder {
+  position: relative;
+  z-index: 430;
+  height: 80px;
+  margin-inline: calc(var(--page-pad) * -1);
+}
+
+/* Where a page opens on a blue scene, the header lies over it. */
+.holder[data-scene] {
+  position: absolute;
+  inset: 0 0 auto;
+  margin-inline: 0;
+}
+
+.bar {
+  --bar-height: 80px;
+
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  height: var(--bar-height);
+  align-items: center;
+  gap: clamp(18px, 2.4vw, 36px);
+  padding-inline: var(--page-pad);
+  color: var(--text);
+  font-size: 17px;
+}
+
+.bar:not([data-place="top"]) {
+  --bar-height: 68px;
+
+  position: fixed;
+  background: var(--background);
+}
+
+.bar[data-place="away"],
+.bar[data-place="leaving"] {
+  visibility: hidden;
+  transform: translateY(-100%);
+}
+
+.bar[data-place="leaving"] {
+  transition:
+    transform 320ms var(--ease-standard),
+    visibility 0s 320ms;
+}
+
+.bar[data-place="back"] {
+  transition: transform 460ms var(--ease-out-expo);
+}
+
+.name {
+  margin-right: auto;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Maya and Menu are words, not buttons to look at. */
+.control {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 12px;
+  color: inherit;
+  cursor: pointer;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.control:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: 4px;
+}
+
+.short {
+  display: none;
+}
+
+@media (hover: hover) {
+  .control > span:first-child {
+    background: linear-gradient(currentcolor, currentcolor) 0 100% / 0 1px no-repeat;
+    padding-block: 4px;
+    transition: background-size 420ms var(--ease-out-expo);
+  }
+
+  .control:hover > span:first-child {
+    background-size: 100% 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 680px) {
+  .holder {
+    height: 66px;
+  }
+
+  .bar {
+    --bar-height: 66px;
+  }
+
+  .bar:not([data-place="top"]) {
+    --bar-height: 58px;
+  }
+
+  .bar,
+  .control {
+    font-size: 16px;
+  }
+
+  .long {
+    display: none;
+  }
+
+  .short {
+    display: inline;
+  }
+}

@@ -5,7 +5,7 @@ import styles from "./article-components.module.css";
 
 export function TryMaya() {
   return (
-    <aside className={styles.tryMaya}>
+    <aside className={styles.tryMaya} data-ground="blue">
       <div>
         <span className={styles.tryMayaTitle}>Ask Maya about this build</span>
         <span className={styles.tryMayaCopy}>

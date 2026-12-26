@@ -1,7 +1,8 @@
-import { LLMS_TXT } from "../../lib/llms-txt";
+import { getArticles } from "../../lib/blog";
+import { createLlmsTxt } from "../../lib/llms-txt";
 
-export function GET() {
-  return new Response(LLMS_TXT, {
+export async function GET() {
+  return new Response(createLlmsTxt(await getArticles()), {
     headers: {
       "Cache-Control": "public, max-age=3600, s-maxage=86400",
       "Content-Type": "text/plain; charset=utf-8"

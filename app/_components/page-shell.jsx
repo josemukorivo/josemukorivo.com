@@ -8,8 +8,8 @@ const variants = {
     "max-[680px]:w-[calc(100%_-_36px)] max-[680px]:pt-10"
   ].join(" "),
   article: [
-    "mx-auto w-[calc(100%_-_48px)] max-w-[580px] pb-16 pt-14",
-    "max-[680px]:w-[calc(100%_-_36px)] max-[680px]:pt-7"
+    "mx-auto w-[calc(100%_-_48px)] max-w-[680px] pb-32 pt-10",
+    "max-[680px]:w-[calc(100%_-_40px)] max-[680px]:pt-7"
   ].join(" ")
 };
 

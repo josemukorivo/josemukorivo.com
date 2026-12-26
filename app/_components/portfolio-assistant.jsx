@@ -2,7 +2,6 @@
 
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport } from "ai";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -22,7 +21,6 @@ import {
   getLocaleFromPathname,
   localizePath
 } from "../../lib/i18n-config";
-import { applyTheme, THEME_PREFERENCES } from "../../lib/theme";
 import {
   ArticleCards,
   JosephPhotos,
@@ -31,12 +29,13 @@ import {
 } from "./assistant-generative-ui";
 import { ContactMessageCard } from "./contact-message-card";
 import {
-  HandDrawnCloseIcon,
-  HandDrawnMicrophoneIcon,
-  HandDrawnSendIcon,
-  HandDrawnStopIcon,
-  HandDrawnVoiceIcon
-} from "./hand-drawn-icon";
+  IconAssistant,
+  IconClose,
+  IconMicrophone,
+  IconSend,
+  IconStop,
+  IconVoice
+} from "./site-icon";
 import { usePortfolioRealtimeVoice } from "./use-portfolio-realtime-voice";
 import { usePortfolioTranscription } from "./use-portfolio-transcription";
 
@@ -79,7 +78,7 @@ const SUGGESTED_QUESTIONS = [
   }
 ];
 
-const SUGGESTION_COUNT = 6;
+const SUGGESTION_COUNT = 5;
 const DAILY_LIMIT_TIME_FORMATTER = new Intl.DateTimeFormat(undefined, {
   hour: "numeric",
   minute: "2-digit"
@@ -114,36 +113,20 @@ function getCompletedToolNames(message) {
   return [...toolNames];
 }
 
-function applyAssistantTheme(output, { currentPath, source }) {
-  if (
-    output?.kind !== "theme" ||
-    !THEME_PREFERENCES.includes(output.theme)
-  ) {
-    return;
-  }
-
-  applyTheme(output.theme);
-  captureAnalyticsEvent(ANALYTICS_EVENTS.assistantThemeChanged, {
-    current_path: currentPath,
-    source,
-    theme: output.theme
-  });
-}
-
 function CloseIcon() {
-  return <HandDrawnCloseIcon />;
+  return <IconClose />;
 }
 
 function SendIcon() {
-  return <HandDrawnSendIcon />;
+  return <IconSend />;
 }
 
 function StopIcon({ className }) {
-  return <HandDrawnStopIcon className={className} />;
+  return <IconStop className={className} />;
 }
 
 function VoiceIcon() {
-  return <HandDrawnVoiceIcon />;
+  return <IconVoice />;
 }
 
 function CopyIcon() {
@@ -189,7 +172,7 @@ function RetryIcon() {
 }
 
 function MicrophoneIcon({ className }) {
-  return <HandDrawnMicrophoneIcon className={className} />;
+  return <IconMicrophone className={className} />;
 }
 
 function AssistantMarkdownLink({ children, href }) {
@@ -320,7 +303,13 @@ function Message({ isAnimating, message, onRetry }) {
       <span className="assistant-message-label">
         {isUser ? "You" : "Maya"}
       </span>
-      <div className="assistant-message-body">
+      <div
+        className={
+          isUser
+            ? "assistant-message-body w-auto! max-w-[84%] rounded-lg bg-accent-fill px-4 py-2.5 text-white! wrap-anywhere"
+            : "assistant-message-body"
+        }
+      >
         {message.parts.map((part, index) => {
           if (part.type === "text") {
             return isUser ? (
@@ -414,16 +403,6 @@ export function PortfolioAssistant({
         const destinationPath = part.output?.route;
 
         if (
-          part.type === "tool-setTheme" &&
-          part.state === "output-available"
-        ) {
-          applyAssistantTheme(part.output, {
-            currentPath: pathname,
-            source: "text"
-          });
-        }
-
-        if (
           part.type === "tool-openArticle" &&
           part.state === "output-available" &&
           part.output?.kind === "navigation" &&
@@ -451,14 +430,7 @@ export function PortfolioAssistant({
   });
   const isWorking = status === "submitted" || status === "streaming";
   const handleVoiceToolOutput = useCallback(
-    ({ name, output }) => {
-      if (name === "setTheme") {
-        applyAssistantTheme(output, {
-          currentPath: pathname,
-          source: "voice"
-        });
-      }
-
+    ({ output }) => {
       if (output?.kind === "navigation" && output.route) {
         captureAnalyticsEvent(
           ANALYTICS_EVENTS.assistantNavigationRequested,
@@ -774,29 +746,23 @@ export function PortfolioAssistant({
 
   const assistantContent = (
     <div className="portfolio-assistant-shell">
-        <header className="portfolio-assistant-header">
-          <span className="portfolio-assistant-avatar">
-            <Image
-              alt=""
-              height={34}
-              sizes="34px"
-              src="/assets/joseph.webp"
-              width={34}
-            />
+        <header className="flex items-center gap-3 px-6 pt-[max(18px,env(safe-area-inset-top))] pb-3.5">
+          <span className="text-(--accent) [&_svg]:size-7 [&_svg]:fill-current!">
+            <IconAssistant />
           </span>
-          <span className="portfolio-assistant-heading">
+          <span className="portfolio-assistant-heading flex-1">
             <span
               className="portfolio-assistant-title"
               id="portfolio-assistant-title"
             >
-              Ask about Joseph
+              Maya
             </span>
-            <span>AI assistant</span>
+            <span>Joseph’s AI assistant</span>
           </span>
-          <span className="portfolio-assistant-header-actions">
+          <span className="flex items-center gap-1">
             {allMessages.length > 0 ? (
               <button
-                className="portfolio-assistant-new-chat"
+                className="min-h-10 cursor-pointer rounded-md px-3 text-[15px] font-medium text-subtle transition-colors hover:bg-ink/5 hover:text-ink focus-visible:outline-2"
                 onClick={startNewChat}
                 type="button"
               >
@@ -806,7 +772,7 @@ export function PortfolioAssistant({
             {isPage ? (
               <Link
                 aria-label="Close assistant"
-                className="portfolio-assistant-close"
+                className="-mr-2.5 grid size-10 cursor-pointer place-items-center rounded-md transition-colors hover:bg-ink/5 focus-visible:outline-2 [&_svg]:size-5 [&_svg]:fill-none [&_svg]:stroke-current [&_svg]:stroke-[1.5]"
                 href={localizePath(
                   "/",
                   getLocaleFromPathname(pathname ?? "/")
@@ -817,7 +783,7 @@ export function PortfolioAssistant({
             ) : (
               <button
                 aria-label="Close assistant"
-                className="portfolio-assistant-close"
+                className="-mr-2.5 grid size-10 cursor-pointer place-items-center rounded-md transition-colors hover:bg-ink/5 focus-visible:outline-2 [&_svg]:size-5 [&_svg]:fill-none [&_svg]:stroke-current [&_svg]:stroke-[1.5]"
                 onClick={onClose}
                 type="button"
               >
@@ -835,15 +801,16 @@ export function PortfolioAssistant({
           {allMessages.length === 0 ? (
             <div className="portfolio-assistant-empty">
               <div>
-                <h2>Ask anything about Joseph</h2>
+                <h2>Hi, I’m Maya. What would you like to know?</h2>
                 <p>
-                  Ask about his work, experience, products, writing, or résumé—or
-                  send Joseph a message.
+                  I can talk through Joseph’s work, open his projects and
+                  writing, or pass on a message.
                 </p>
               </div>
-              <div className="portfolio-assistant-suggestions">
-                {suggestedQuestions.map((question) => (
+              <div className="portfolio-assistant-suggestions flex flex-wrap gap-2">
+                {suggestedQuestions.map((question, index) => (
                   <button
+                    className="min-h-10 cursor-pointer rounded-md bg-ink/5 px-4 py-2 text-left text-[15px] leading-snug font-medium transition-colors hover:bg-ink/10 focus-visible:outline-2"
                     key={question.id}
                     onClick={() =>
                       submitMessage(question.label, {
@@ -851,6 +818,7 @@ export function PortfolioAssistant({
                         suggestionId: question.id
                       })
                     }
+                    style={{ "--order": index }}
                     type="button"
                   >
                     {question.label}
@@ -923,12 +891,12 @@ export function PortfolioAssistant({
                 "The assistant is unavailable right now. Please try again shortly."}
             </p>
           ) : null}
-          <form className="portfolio-assistant-form" onSubmit={handleSubmit}>
+          <form className="grid rounded-xl bg-(--assistant-field) shadow-[0_1px_2px_rgb(0_0_0/0.04)] ring-1 ring-hairline transition-shadow focus-within:ring-ink/12" onSubmit={handleSubmit}>
             <label className="sr-only" htmlFor="portfolio-assistant-input">
-              Ask a question about Joseph
+              Ask Maya a question about Joseph
             </label>
             <textarea
-              className="ph-no-capture"
+              className="ph-no-capture max-h-32 min-h-13 w-full resize-none bg-transparent px-5 pt-4 pb-2 text-base leading-snug outline-none placeholder:text-muted disabled:text-muted"
               id="portfolio-assistant-input"
               disabled={isVoiceActive || isTranscriptionActive}
               maxLength={700}
@@ -942,13 +910,13 @@ export function PortfolioAssistant({
                     ? "Listening…"
                     : transcription.status === "transcribing"
                       ? "Transcribing your recording…"
-                      : "Ask anything about Joseph…"
+                      : "Ask Maya anything…"
               }
               ref={inputRef}
               rows={1}
               value={input}
             />
-            <div className="portfolio-assistant-form-actions">
+            <div className="flex items-center justify-between gap-2 px-2.5 pb-2.5">
               <button
                 aria-label={
                   isVoiceActive
@@ -958,7 +926,7 @@ export function PortfolioAssistant({
                       : "Start live voice"
                 }
                 aria-pressed={isVoiceActive}
-                className="portfolio-assistant-voice-button"
+                className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-md px-3 text-[15px] font-medium transition-colors focus-visible:outline-2 disabled:cursor-default disabled:opacity-40 [&_svg]:size-4.5 [&_svg]:flex-none [&_svg]:fill-none bg-ink/5 enabled:hover:bg-ink/10 data-[state=connected]:bg-accent-fill data-[state=connected]:text-white"
                 data-state={voice.status}
                 disabled={
                   isWorking ||
@@ -982,13 +950,13 @@ export function PortfolioAssistant({
                 type="button"
               >
                 {voice.status === "connected" ? (
-                  <StopIcon className="assistant-compact-filled-icon" />
+                  <StopIcon className="size-4!" />
                 ) : (
                   <VoiceIcon />
                 )}
                 <span>{getVoiceButtonLabel()}</span>
               </button>
-              <span className="portfolio-assistant-submit-actions">
+              <span className="flex min-w-0 items-center gap-1.5">
                 <button
                   aria-label={
                     transcription.status === "recording"
@@ -996,7 +964,7 @@ export function PortfolioAssistant({
                       : "Record speech to transcribe"
                   }
                   aria-pressed={transcription.status === "recording"}
-                  className="portfolio-assistant-talk-button"
+                  className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-md px-3 text-[15px] font-medium transition-colors focus-visible:outline-2 disabled:cursor-default disabled:opacity-40 [&_svg]:size-4.5 [&_svg]:flex-none [&_svg]:fill-none enabled:hover:bg-ink/5 data-[state=recording]:bg-accent-fill data-[state=recording]:text-white"
                   data-state={transcription.status}
                   disabled={
                     isWorking ||
@@ -1008,15 +976,15 @@ export function PortfolioAssistant({
                   type="button"
                 >
                   {transcription.status === "recording" ? (
-                    <StopIcon className="assistant-compact-filled-icon" />
+                    <StopIcon className="size-4!" />
                   ) : (
-                    <MicrophoneIcon className="assistant-compact-filled-icon" />
+                    <MicrophoneIcon className="size-4!" />
                   )}
                   <span>{getTranscriptionButtonLabel()}</span>
                 </button>
                 <button
                   aria-label={isWorking ? "Stop response" : "Send message"}
-                  className="portfolio-assistant-send-button"
+                  className="grid size-10 cursor-pointer place-items-center rounded-md bg-accent-fill text-white transition enabled:active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-default disabled:bg-ink/5 disabled:text-muted [&_svg]:size-5 [&_svg]:fill-none"
                   disabled={
                     isVoiceActive ||
                     isTranscriptionActive ||
@@ -1026,7 +994,7 @@ export function PortfolioAssistant({
                   type={isWorking ? "button" : "submit"}
                 >
                   {isWorking ? (
-                    <StopIcon className="assistant-compact-filled-icon" />
+                    <StopIcon className="size-4!" />
                   ) : (
                     <SendIcon />
                   )}

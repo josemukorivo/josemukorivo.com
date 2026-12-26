@@ -2,11 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 
+import styles from "../article.module.css";
+
 const READING_OFFSET = 144;
 
 function MapLinks({ activeId, headings, onNavigate }) {
   return (
-    <ol className="article-map-list">
+    <ol className={styles.mapList}>
       {headings.map((heading) => (
         <li data-level={heading.level} key={heading.id}>
           <a
@@ -14,7 +16,7 @@ function MapLinks({ activeId, headings, onNavigate }) {
             href={`#${heading.id}`}
             onClick={onNavigate}
           >
-            <span aria-hidden="true" className="article-map-tick" />
+            <span aria-hidden="true" className={styles.mapTick} />
             <span>{heading.text}</span>
           </a>
         </li>
@@ -80,10 +82,10 @@ export function ArticleMap({ headings }) {
 
   return (
     <>
-      <nav aria-label="Article map" className="article-map-desktop">
+      <nav aria-label="Article map" className={styles.map}>
         <MapLinks activeId={activeId} headings={headings} />
       </nav>
-      <details className="article-map-mobile" ref={detailsRef}>
+      <details className={styles.mapMobile} ref={detailsRef}>
         <summary aria-label="Open article map">
           <svg aria-hidden="true" viewBox="0 0 20 20">
             <path d="M5 5h10M5 10h10M5 15h7" />

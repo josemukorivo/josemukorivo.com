@@ -1,7 +1,7 @@
 "use client";
 
 import { CarouselControls } from "./carousel-controls";
-import { HandDrawnIcon } from "./hand-drawn-icon";
+import { Icon } from "./site-icon";
 import { useHorizontalCarousel } from "./use-horizontal-carousel";
 
 function ExperienceIcon({ index }) {
@@ -12,7 +12,7 @@ function ExperienceIcon({ index }) {
     <path d="M5.1 5.7c3.8-.4 10.2-.3 13.9.1.3 3.6.3 8.8-.1 12.5-3.8.4-10 .3-13.8-.1-.4-3.7-.4-8.8 0-12.5ZM8.2 9.1c2.5-.2 5-.2 7.5 0M8.2 12.3c2-.2 4.1-.2 6.1 0M8.2 15.4c1.5-.2 3-.1 4.5 0" key="document" />
   ];
 
-  return <HandDrawnIcon>{paths[index % paths.length]}</HandDrawnIcon>;
+  return <Icon>{paths[index % paths.length]}</Icon>;
 }
 
 export function ExperienceTimeline({ items, labels }) {

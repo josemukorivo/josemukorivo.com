@@ -1,0 +1,304 @@
+/*
+ * The browser window from fortyone.app, kept to its own sizes and colours.
+ * The one difference is the address field, which is light grey.
+ */
+.frame {
+  --surface: oklch(1 0 0);
+  --secondary: oklch(0.282 0.074 252);
+  --info: oklch(0.715 0.143 195);
+  --primary: oklch(0.6522 0.2135 38);
+  --page-edge: oklch(0.92 0 0 / 0.4);
+  --tool-ink: #474747;
+  --tool-group: rgb(255 255 255 / 0.62);
+  --tool-edge: rgb(40 40 40 / 0.08);
+  --tool-hover: rgb(40 40 40 / 0.07);
+  --field: rgb(40 40 40 / 0.07);
+  --noise: 0.24;
+  --tint-a: 9%;
+  --tint-b: 7%;
+  --tint-c: 10%;
+  --edge-a: 26%;
+  --edge-b: 24%;
+  --edge-c: 30%;
+
+  position: relative;
+  container: browser-window / inline-size;
+  overflow: clip;
+  padding: 0.125rem;
+  border: 1px solid transparent;
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in oklab, var(--secondary) var(--tint-a), var(--surface)),
+      color-mix(in oklab, var(--info) var(--tint-b), var(--surface)),
+      color-mix(in oklab, var(--primary) var(--tint-c), var(--surface))
+    ),
+    linear-gradient(
+      to right,
+      color-mix(in oklab, var(--secondary) var(--edge-a), var(--surface)),
+      color-mix(in oklab, var(--info) var(--edge-b), var(--surface)),
+      color-mix(in oklab, var(--primary) var(--edge-c), var(--surface))
+    );
+  background-clip: padding-box, border-box;
+  background-origin: padding-box, border-box;
+  background-repeat: no-repeat;
+  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.12);
+}
+
+.page {
+  position: relative;
+  overflow: clip;
+  border: 1px solid var(--page-edge);
+  background: #fff;
+}
+
+.toolbar {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(36%, 330px) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 2px 9px 4px;
+  color: var(--tool-ink);
+  font:
+    500 12.5px/1.2 -apple-system,
+    BlinkMacSystemFont,
+    "Inter",
+    "Segoe UI",
+    sans-serif;
+  isolation: isolate;
+}
+
+.toolbar::before {
+  position: absolute;
+  z-index: -1;
+  background: url("/assets/noise.png");
+  content: "";
+  inset: 0;
+  opacity: var(--noise);
+  pointer-events: none;
+}
+
+.leftTools,
+.rightTools,
+.lights,
+.history,
+.location {
+  display: flex;
+  align-items: center;
+}
+
+.leftTools {
+  gap: 19px;
+}
+
+.lights {
+  flex: none;
+  gap: 6px;
+}
+
+.lights i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 0.6px rgb(0 0 0 / 0.13);
+}
+
+.history,
+.address,
+.rightTools {
+  border: 1px solid var(--tool-edge);
+  background-clip: padding-box;
+  -webkit-backdrop-filter: blur(8px) saturate(130%);
+  backdrop-filter: blur(8px) saturate(130%);
+}
+
+.history,
+.rightTools {
+  width: max-content;
+  padding: 1px;
+  background-color: var(--tool-group);
+  box-shadow: 0 1px 2px rgb(24 24 24 / 0.03);
+}
+
+.history {
+  position: relative;
+}
+
+.history::after {
+  position: absolute;
+  left: 50%;
+  width: 1px;
+  height: 13px;
+  background: var(--tool-edge);
+  content: "";
+  pointer-events: none;
+}
+
+.rightTools {
+  justify-self: end;
+  gap: 1px;
+}
+
+.tool,
+.reload {
+  display: grid;
+  width: 32px;
+  height: 26px;
+  color: inherit;
+  cursor: pointer;
+  place-items: center;
+}
+
+.tool:disabled {
+  cursor: default;
+}
+
+.tool:hover:not(:disabled),
+.reload:hover {
+  background: var(--tool-hover);
+}
+
+.tool:focus-visible,
+.reload:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.toolbar svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.75;
+}
+
+.address {
+  position: relative;
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  max-width: 330px;
+  height: 29px;
+  padding-inline: 26px;
+  background-color: var(--field);
+  justify-self: center;
+  place-items: center;
+}
+
+.location {
+  min-width: 0;
+  max-width: 100%;
+  gap: 6px;
+  letter-spacing: -0.015em;
+}
+
+.location > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.location svg {
+  width: 12px;
+  height: 12px;
+}
+
+.reload {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  inset-inline-end: 2px;
+}
+
+.reload svg {
+  width: 13px;
+  height: 13px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .location::after {
+    position: absolute;
+    height: 2px;
+    animation: address-progress 460ms ease-out both;
+    background: var(--info);
+    content: "";
+    inset: auto 0.75rem 1px;
+    pointer-events: none;
+    transform-origin: left;
+  }
+}
+
+@keyframes address-progress {
+  from {
+    opacity: 0.65;
+    transform: scaleX(0);
+  }
+
+  75% {
+    opacity: 0.65;
+    transform: scaleX(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+}
+
+@media (min-width: 48rem) {
+  .frame {
+    padding: 5.25px;
+  }
+}
+
+@container browser-window (max-width: 640px) {
+  .toolbar {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 6px;
+    padding: 1px 5px 3px;
+    font-size: 11.5px;
+  }
+
+  .leftTools {
+    gap: 7px;
+  }
+
+  .lights {
+    gap: 3px;
+  }
+
+  .lights i {
+    width: 8px;
+    height: 8px;
+  }
+
+  .tool {
+    width: 27px;
+    height: 24px;
+  }
+
+  .address {
+    height: 26px;
+  }
+}
+
+@container browser-window (max-width: 420px) {
+  .newTab,
+  .location svg {
+    display: none;
+  }
+
+  .address {
+    padding-inline: 4px 21px;
+  }
+
+  .reload {
+    width: 20px;
+    height: 22px;
+  }
+}

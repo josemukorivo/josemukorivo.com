@@ -1,8 +1,5 @@
-import { Newsreader, Shantell_Sans } from "next/font/google";
-import { LanguageSwitcher } from "./_components/language-switcher";
+import { Schibsted_Grotesk } from "next/font/google";
 import { SiteDock } from "./_components/site-dock";
-import { ThemeIconToggle } from "./_components/theme-icon-toggle";
-import { ThemeScript } from "./_components/theme-script";
 import { RevealObserver } from "./reveal-observer";
 import "./globals.css";
 import { LOCALE_DETAILS } from "../lib/i18n-config";
@@ -20,20 +17,18 @@ import {
   SITE_URL
 } from "../lib/site";
 
-const shantellSans = Shantell_Sans({
+const text = Schibsted_Grotesk({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: "italic",
-  variable: "--font-shantell-sans",
+  variable: "--font-schibsted",
   display: "swap"
 });
 
-const newsreader = Newsreader({
+const textItalic = Schibsted_Grotesk({
   subsets: ["latin"],
-  weight: ["400", "500"],
-  style: ["normal", "italic"],
-  variable: "--font-newsreader",
-  display: "swap"
+  style: "italic",
+  variable: "--font-schibsted-italic",
+  display: "swap",
+  preload: false
 });
 
 export const metadata = {
@@ -125,8 +120,8 @@ export const metadata = {
 };
 
 export const viewport = {
-  colorScheme: "light dark",
-  themeColor: "#ffffff"
+  colorScheme: "only light",
+  themeColor: "#f6f6f6"
 };
 
 export default async function RootLayout({ children }) {
@@ -136,34 +131,17 @@ export default async function RootLayout({ children }) {
   return (
     <html
       lang={LOCALE_DETAILS[locale].htmlLang}
-      className={`${shantellSans.variable} ${newsreader.variable}`}
+      className={`${text.variable} ${textItalic.variable}`}
       data-scroll-behavior="smooth"
-      suppressHydrationWarning
     >
-      <head>
-        <ThemeScript />
-      </head>
-      <body className="min-w-80 bg-canvas font-body text-[15px] leading-[1.65] text-ink italic">
+      <body className="min-w-80 bg-canvas font-body text-[15px] leading-[1.65] text-ink">
         <RevealObserver />
-        <ThemeIconToggle messages={messages.theme.toggle} />
-        <div className="global-language-switcher">
-          <LanguageSwitcher locale={locale} messages={messages.common} />
-        </div>
-        <div
-          aria-hidden="true"
-          className="viewport-blur viewport-blur--top"
-        />
-        <div
-          aria-hidden="true"
-          className="viewport-blur viewport-blur--bottom"
-        />
         {children}
         <SiteDock
           invitationMessages={messages.assistantInvitation}
           locale={locale}
           messages={messages.navigation}
           showNavigation={SHOW_SITE_NAVIGATION}
-          themeMessages={messages.theme}
         />
       </body>
     </html>

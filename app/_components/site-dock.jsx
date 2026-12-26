@@ -24,13 +24,11 @@ import {
   stripLocaleFromPathname
 } from "../../lib/i18n-config";
 import {
-  HandDrawnArrowIcon,
-  HandDrawnAssistantIcon,
-  HandDrawnCloseIcon,
-  HandDrawnProjectsIcon,
-  HandDrawnWritingIcon
-} from "./hand-drawn-icon";
-import { ThemeToggle } from "./theme-toggle";
+  IconArrow,
+  IconClose,
+  IconProjects,
+  IconWriting
+} from "./site-icon";
 
 const PortfolioAssistant = dynamic(
   () =>
@@ -47,7 +45,7 @@ const ASSISTANT_INVITATION_STORAGE_KEY =
 const ASSISTANT_INVITATION_DISMISSAL_MS = 14 * 24 * 60 * 60 * 1000;
 const DESKTOP_INVITATION_DELAY_MS = 5000;
 const MOBILE_INVITATION_DELAY_MS = 10000;
-const MOBILE_INVITATION_VISIBLE_MS = 8000;
+const INVITATION_VISIBLE_MS = 8000;
 const DOCK_HIDE_DELAY_MS = 1200;
 
 const DEFAULT_INVITATION_COPY = Object.freeze({
@@ -154,18 +152,9 @@ function HomeIcon() {
     <span className="site-dock-avatar">
       <Image
         alt=""
-        className="site-dock-avatar-image site-dock-avatar-image--light"
         height={28}
         sizes="28px"
-        src="/assets/joseph-mukorivo-sketch-light.webp"
-        width={28}
-      />
-      <Image
-        alt=""
-        className="site-dock-avatar-image site-dock-avatar-image--dark"
-        height={28}
-        sizes="28px"
-        src="/assets/joseph-mukorivo-sketch-dark.webp"
+        src="/assets/joseph.webp"
         width={28}
       />
     </span>
@@ -173,23 +162,19 @@ function HomeIcon() {
 }
 
 function WritingIcon() {
-  return <HandDrawnWritingIcon />;
+  return <IconWriting />;
 }
 
 function ProjectsIcon() {
-  return <HandDrawnProjectsIcon />;
-}
-
-function AssistantIcon() {
-  return <HandDrawnAssistantIcon />;
+  return <IconProjects />;
 }
 
 function AssistantArrow() {
-  return <HandDrawnArrowIcon />;
+  return <IconArrow />;
 }
 
 function CloseIcon() {
-  return <HandDrawnCloseIcon />;
+  return <IconClose />;
 }
 
 function getInvitationAudioContext() {
@@ -279,32 +264,11 @@ function isActivePath(pathname, href) {
   return href === "/" ? pathname === href : pathname.startsWith(href);
 }
 
-function MobileAssistantLauncher({ ariaLabel, href, onOpen, pathname }) {
-  return (
-    <Link
-      aria-label={ariaLabel}
-      className="mobile-assistant-launcher"
-      href={href}
-      onClick={() => {
-        rememberAssistantWasOpened();
-        onOpen();
-        captureAnalyticsEvent(ANALYTICS_EVENTS.assistantOpened, {
-          current_path: pathname,
-          source: "mobile_floating_launcher"
-        });
-      }}
-    >
-      <AssistantIcon />
-    </Link>
-  );
-}
-
 export function SiteDock({
   invitationMessages,
   locale,
   messages,
-  showNavigation = true,
-  themeMessages
+  showNavigation = true
 }) {
   const pathname = usePathname() ?? "";
   const basePathname = stripLocaleFromPathname(pathname);
@@ -490,17 +454,13 @@ export function SiteDock({
   }, [invitationCopy.context, invitationState, isAssistantPage, pathname]);
 
   useEffect(() => {
-    if (
-      isAssistantPage ||
-      invitationState !== "visible" ||
-      !window.matchMedia("(max-width: 680px)").matches
-    ) {
+    if (isAssistantPage || invitationState !== "visible") {
       return undefined;
     }
 
     const dismissalTimer = window.setTimeout(() => {
       setInvitationState("dismissed");
-    }, MOBILE_INVITATION_VISIBLE_MS);
+    }, INVITATION_VISIBLE_MS);
 
     return () => window.clearTimeout(dismissalTimer);
   }, [invitationState, isAssistantPage]);
@@ -574,22 +534,10 @@ export function SiteDock({
               </Link>
             );
           })}
-          <span aria-hidden="true" className="site-dock-divider" />
-          <span className="site-dock-theme">
-            <ThemeToggle messages={themeMessages} />
-          </span>
         </nav>
       ) : null}
       {!isAssistantPage ? (
         <>
-          {invitationState !== "visible" ? (
-            <MobileAssistantLauncher
-              ariaLabel={messages.openAssistant}
-              href={localizePath("/assistant", locale)}
-              onOpen={() => setInvitationState("dismissed")}
-              pathname={pathname}
-            />
-          ) : null}
           {invitationState === "visible" && !assistantOpen ? (
             <aside
               aria-label={invitationMessages.ariaLabel}
@@ -637,28 +585,6 @@ export function SiteDock({
                 <CloseIcon />
               </button>
             </aside>
-          ) : null}
-          {invitationState !== "visible" ? (
-            <button
-              aria-controls="portfolio-assistant-dialog"
-              aria-expanded={assistantOpen}
-              className="assistant-launcher"
-              data-open={assistantOpen ? "true" : undefined}
-              onClick={() => {
-                if (assistantOpen) {
-                  setAssistantOpen(false);
-                  return;
-                }
-
-                openAssistant("floating_launcher");
-              }}
-              type="button"
-            >
-              <span className="assistant-launcher-copy">
-                {messages.assistant}
-              </span>
-              <AssistantArrow />
-            </button>
           ) : null}
         </>
       ) : null}

@@ -1,6 +1,5 @@
-import { ImageResponse } from "next/og";
 import {
-  SocialCard,
+  createSocialImage,
   socialImageContentType,
   socialImageSize
 } from "./_components/social-card";
@@ -11,8 +10,9 @@ export const size = socialImageSize;
 export const contentType = socialImageContentType;
 
 export default function OpenGraphImage() {
-  return new ImageResponse(
-    <SocialCard eyebrow="Applied AI, products, and systems" title={SITE_TITLE} />,
-    size
-  );
+  return createSocialImage({
+    detail: "AI Product Engineer & Engineering Leader",
+    title: "I care\nabout useful\nsoftware",
+    withPortrait: true
+  });
 }

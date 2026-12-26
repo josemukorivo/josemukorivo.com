@@ -1,13 +1,13 @@
-import { HandDrawnIcon } from "./hand-drawn-icon";
+import { Icon } from "./site-icon";
 import { InlineLink } from "./inline-link";
 
 function CarouselArrow({ direction }) {
   const path = direction === "previous" ? "m14 5-7 7 7 7" : "m10 5 7 7-7 7";
 
   return (
-    <HandDrawnIcon>
+    <Icon>
       <path d={path} />
-    </HandDrawnIcon>
+    </Icon>
   );
 }
 
