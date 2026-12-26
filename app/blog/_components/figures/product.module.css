@@ -1,0 +1,395 @@
+/* Imports only go down */
+
+.imports {
+  display: grid;
+  gap: clamp(24px, 5cqi, 36px);
+}
+
+.layers > div {
+  display: grid;
+  align-items: center;
+  padding-block: 14px;
+  border-top: 1px solid var(--rule);
+  grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr);
+  gap: 10px 20px;
+}
+
+.layers > div:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.layers > div > span {
+  color: var(--quiet);
+}
+
+.layers > div > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.layers button {
+  min-height: 48px;
+  padding: 9px 17px 11px;
+  border-radius: var(--radius-md);
+  background: #fff;
+  color: #111;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  transition:
+    background-color 200ms var(--ease-standard),
+    color 200ms var(--ease-standard);
+}
+
+.layers button[data-role="from"] {
+  background: #0a1c70;
+  color: #fff;
+}
+
+.layers button[data-role="to"] {
+  background: #1736c9;
+  color: #fff;
+}
+
+.imports[data-allowed="false"] button[data-role="to"] {
+  background: var(--flag);
+  color: #111;
+}
+
+.imports > p,
+.homes > p,
+.week > p {
+  display: grid;
+  min-height: 4.4em;
+  align-content: start;
+  gap: 6px;
+}
+
+.imports > p strong,
+.homes > p strong,
+.week > p strong {
+  font-size: clamp(26px, 5.4cqi, 38px);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+/* Where state lives */
+
+.homes {
+  display: grid;
+  gap: clamp(24px, 5cqi, 36px);
+}
+
+.homes > p span {
+  color: var(--quiet);
+}
+
+.screen {
+  position: relative;
+  padding: 14px;
+  border-radius: var(--radius-lg);
+  background: #fff;
+  color: #111;
+}
+
+.screen > * {
+  transition:
+    background-color 260ms var(--ease-standard),
+    opacity 260ms var(--ease-standard);
+}
+
+.screen > p {
+  padding: 11px 16px 12px;
+  border-radius: var(--radius-md);
+  background: #ececef;
+  font-size: clamp(17px, 3.2cqi, 21px);
+}
+
+.screen b {
+  font-weight: 500;
+}
+
+.screen ul {
+  padding: 8px 16px 10px;
+  border-radius: var(--radius-md);
+  margin-top: 8px;
+}
+
+.screen li {
+  padding-block: 14px;
+  font-size: clamp(18px, 3.4cqi, 22px);
+  letter-spacing: -0.025em;
+}
+
+.screen li + li {
+  border-top: 1px solid rgb(0 0 0 / 0.1);
+}
+
+.screen > div {
+  position: absolute;
+  right: 26px;
+  bottom: 26px;
+  display: grid;
+  width: min(56%, 290px);
+  padding: 18px 20px 20px;
+  border-radius: var(--radius-md);
+  background: #ececef;
+  gap: 10px;
+}
+
+.screen > div b {
+  padding: 10px 12px 11px;
+  border-radius: var(--radius-sm);
+  background: #fff;
+  color: #111;
+}
+
+.screen > div b::after {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  background: #1736c9;
+  content: "";
+  vertical-align: -0.15em;
+}
+
+.homes[data-home="url"] [data-part="url"],
+.homes[data-home="server"] [data-part="server"],
+.homes[data-home="local"] [data-part="local"] {
+  background: #1736c9;
+  color: #fff;
+}
+
+.homes[data-home="server"] li + li {
+  border-color: rgb(255 255 255 / 0.24);
+}
+
+/* A person decides */
+
+.tray {
+  display: grid;
+  align-items: start;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(20px, 4.4cqi, 32px);
+}
+
+.count {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  font-size: clamp(25px, 4.8cqi, 34px);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+
+.count b {
+  color: var(--quiet);
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+}
+
+.waiting,
+.planned {
+  display: grid;
+  min-height: 0;
+  justify-items: start;
+  gap: 8px;
+}
+
+.waiting > div,
+.planned p {
+  width: 100%;
+  border-radius: var(--radius-md);
+}
+
+.waiting > div {
+  display: grid;
+  padding: 16px 18px 18px;
+  background: #fff;
+  color: #111;
+  gap: 3px;
+}
+
+.waiting small {
+  color: var(--quiet);
+  font-size: 15px;
+}
+
+.waiting strong {
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.waiting > div > div {
+  display: flex;
+  min-height: 44px;
+  margin-top: 12px;
+  gap: 8px;
+}
+
+.waiting button {
+  min-height: 44px;
+  padding: 8px 15px 10px;
+  border-radius: var(--radius-sm);
+  background: #1736c9;
+  color: #fff;
+  font-size: 16px;
+}
+
+.waiting button + button,
+.waiting span + button {
+  background: #ececef;
+  color: #111;
+}
+
+.planned p {
+  display: grid;
+  padding: 14px 18px 16px;
+  border: 1.5px solid var(--rule);
+  font-size: 18px;
+  line-height: 1.25;
+}
+
+.planned p[data-new] {
+  border-color: #1736c9;
+  background: #1736c9;
+  color: #fff;
+}
+
+.planned small {
+  color: #c3cdff;
+  font-size: 15px;
+}
+
+.waiting > div[data-answer] {
+  background: none;
+  box-shadow: inset 0 0 0 1.5px var(--rule);
+  color: var(--quiet);
+}
+
+.waiting span {
+  align-self: center;
+  margin-right: auto;
+  color: #0a1c70;
+}
+
+/* Is there room? */
+
+.week {
+  display: grid;
+  gap: clamp(22px, 4.6cqi, 34px);
+}
+
+.calendar {
+  display: grid;
+  gap: 12px;
+}
+
+.calendar > div {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(74px, 0.9fr) repeat(5, minmax(0, 1fr));
+  gap: clamp(6px, 1.6cqi, 12px);
+  transition: opacity 260ms var(--ease-standard);
+}
+
+.calendar > div:first-child {
+  color: var(--quiet);
+  font-size: 16px;
+}
+
+.calendar > div[data-able="false"] {
+  opacity: 0.42;
+}
+
+.calendar strong {
+  display: grid;
+  font-size: clamp(18px, 3.6cqi, 24px);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+
+.calendar small {
+  color: var(--quiet);
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.calendar strong ~ span {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+}
+
+.calendar i {
+  aspect-ratio: 1.3;
+  border-radius: 4px;
+  background: rgb(255 255 255 / 0.32);
+  transition: background-color 260ms var(--ease-standard);
+}
+
+.calendar i[data-state="free"] {
+  background: none;
+  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.32);
+}
+
+.calendar i[data-state="story"] {
+  background: #fff;
+}
+
+@media (hover: hover) {
+  .layers button:not([data-role]):hover {
+    background: #eef1ff;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .planned p[data-new] {
+    animation: joins 520ms var(--ease-out-expo) both;
+  }
+}
+
+@keyframes joins {
+  from {
+    opacity: 0;
+    transform: translateX(-36px);
+  }
+}
+
+@container (max-width: 560px) {
+  .layers > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tray {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .screen > div {
+    right: 14px;
+    bottom: 14px;
+    width: 62%;
+  }
+}
+
+@supports (corner-shape: squircle) {
+  .layers button,
+  .screen,
+  .screen > *,
+  .screen > div b,
+  .waiting > div,
+  .waiting button,
+  .planned p {
+    corner-shape: squircle;
+  }
+}

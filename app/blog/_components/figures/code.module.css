@@ -1,0 +1,296 @@
+/* What Python writes */
+
+.methods {
+  display: grid;
+  gap: clamp(24px, 5cqi, 36px);
+}
+
+.fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.fields button {
+  min-height: 44px;
+  padding: 8px 16px 10px;
+  border-radius: var(--radius-md);
+  background: var(--fill);
+  color: var(--quiet);
+  font-size: 17px;
+  transition:
+    background-color 200ms var(--ease-standard),
+    color 200ms var(--ease-standard);
+}
+
+.fields button::before {
+  display: inline-block;
+  width: 1em;
+  content: "+";
+}
+
+.fields button[aria-pressed="true"] {
+  background: #9db0ff;
+  color: #111;
+}
+
+.fields button[aria-pressed="true"]::before {
+  content: "−";
+}
+
+.both {
+  display: grid;
+  align-items: start;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 28px;
+}
+
+.both section > p {
+  font-size: clamp(21px, 3.6cqi, 25px);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.both pre {
+  display: grid;
+  overflow-x: auto;
+  margin-top: 14px;
+  color: var(--quiet);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 13px;
+  letter-spacing: 0;
+  line-height: 1.6;
+  scrollbar-width: none;
+}
+
+.both pre span[data-field] {
+  color: #9db0ff;
+}
+
+.both pre span[data-fresh="true"] {
+  color: var(--flag);
+}
+
+/* One list, or a list each */
+
+.shared {
+  display: grid;
+  gap: clamp(24px, 5cqi, 36px);
+}
+
+.teams {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.teams > strong {
+  justify-self: center;
+  font-size: clamp(30px, 7cqi, 50px);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 1.1;
+}
+
+.teams svg {
+  width: 100%;
+  height: clamp(60px, 13cqi, 90px);
+  margin-block: 12px 8px;
+  fill: none;
+  grid-column: 1 / -1;
+  stroke: currentcolor;
+  stroke-width: 2;
+}
+
+.teams path {
+  transition: opacity 260ms var(--ease-standard);
+  vector-effect: non-scaling-stroke;
+}
+
+.shared[data-kind="one"] .apart,
+.shared[data-kind="own"] .joined {
+  opacity: 0;
+}
+
+.list {
+  display: flex;
+  min-height: 72px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  margin-inline: 6px;
+  background: #fff;
+  gap: 8px;
+}
+
+.shared[data-kind="one"] .list {
+  width: min(100%, 340px);
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+
+.list span {
+  padding: 7px 13px 8px;
+  border-radius: var(--radius-sm);
+  background: #1736c9;
+  color: #fff;
+  line-height: 1.2;
+}
+
+.shared[data-kind="one"] .list span {
+  background: var(--flag);
+  color: #111;
+}
+
+.list i {
+  color: var(--quiet);
+  font-style: normal;
+}
+
+.add {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+}
+
+/* From text to Go */
+
+.env {
+  display: grid;
+  gap: 26px;
+}
+
+.settings > div {
+  display: grid;
+  align-items: center;
+  min-height: 78px;
+  border-top: 1px solid var(--rule);
+  grid-template-columns: minmax(0, 1.25fr) 40px minmax(0, 1fr);
+  gap: 18px;
+}
+
+.settings > div:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.settings label {
+  display: grid;
+  min-width: 0;
+  align-items: center;
+  grid-template-columns: 13ch minmax(0, 1fr);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 15px;
+  letter-spacing: 0;
+}
+
+.settings input {
+  min-width: 0;
+  height: 44px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  background: var(--fill);
+  color: inherit;
+  font: inherit;
+  /* Anything smaller makes a phone zoom in. */
+  font-size: 16px;
+}
+
+.settings svg {
+  width: 40px;
+  fill: none;
+  stroke: var(--quiet);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+}
+
+.settings p {
+  display: grid;
+  min-width: 0;
+}
+
+.settings b {
+  overflow: hidden;
+  font-size: clamp(21px, 3.6cqi, 25px);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.settings small {
+  color: var(--quiet);
+  font-size: 15px;
+  letter-spacing: 0;
+}
+
+.settings p:has(small + b + small) {
+  align-items: baseline;
+  column-gap: 8px;
+  grid-template-columns: auto 1fr;
+}
+
+.settings p small:first-child {
+  grid-column: 1 / -1;
+}
+
+.settings div[data-failed="true"] :is(b, svg) {
+  color: var(--flag);
+  stroke: var(--flag);
+}
+
+.outcome {
+  max-width: 24em;
+  min-height: 2.5em;
+  font-size: clamp(19px, 3.2cqi, 22px);
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  text-wrap: pretty;
+}
+
+.outcome[data-failed="true"] {
+  color: var(--flag);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .both pre span[data-fresh="true"],
+  .list span {
+    animation: arrive 420ms var(--ease-out-expo) both;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+@container (max-width: 560px) {
+  .both {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .settings > div {
+    padding-block: 16px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .settings svg {
+    display: none;
+  }
+}
+
+@supports (corner-shape: squircle) {
+  .fields button,
+  .list,
+  .list span,
+  .settings input {
+    corner-shape: squircle;
+  }
+}

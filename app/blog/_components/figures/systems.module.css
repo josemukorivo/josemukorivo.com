@@ -1,0 +1,404 @@
+/* One way to change a story */
+
+.write {
+  display: grid;
+}
+
+.write [role="group"] {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.write [role="group"] button {
+  padding-inline: 6px;
+  text-align: center;
+}
+
+.write svg {
+  overflow: visible;
+  width: 100%;
+  height: clamp(80px, 17cqi, 120px);
+}
+
+.write path {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.write path[data-on="true"] {
+  stroke: #fff;
+  stroke-width: 3;
+}
+
+.write ol {
+  position: relative;
+  margin-left: 3%;
+}
+
+.write ol::before {
+  position: absolute;
+  top: 0;
+  bottom: 24px;
+  left: -1.5px;
+  width: 3px;
+  background: #fff;
+  content: "";
+  transform-origin: top;
+}
+
+.write li {
+  position: relative;
+  display: flex;
+  min-height: 50px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 0 5px clamp(26px, 5cqi, 38px);
+  font-size: clamp(23px, 4.6cqi, 32px);
+  font-weight: 500;
+  gap: 4px 18px;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+}
+
+.write li::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 17px;
+  height: 17px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: var(--ground);
+  content: "";
+  translate: -50% -50%;
+}
+
+.write li span {
+  padding: 7px 13px 8px;
+  border-radius: var(--radius-sm);
+  background: #fff;
+  color: #1736c9;
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+/* Who has seen the move */
+
+.realtime {
+  --switch: #5e7bff;
+
+  display: grid;
+  gap: clamp(28px, 5cqi, 40px);
+}
+
+.moves {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.boards {
+  display: grid;
+}
+
+.board {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px 20px;
+}
+
+.board > strong {
+  font-size: 19px;
+  font-weight: 500;
+}
+
+.board > p {
+  color: var(--quiet);
+  text-align: right;
+}
+
+.board [data-behind="true"] {
+  color: var(--flag);
+}
+
+.lanes {
+  position: relative;
+  display: grid;
+  height: 108px;
+  border-radius: var(--radius-md);
+  background: #262626;
+  grid-column: 1 / -1;
+  grid-row: 2;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.lanes span {
+  padding: 11px 14px;
+  color: var(--quiet);
+  font-size: 16px;
+}
+
+.lanes span + span {
+  border-left: 1px solid var(--ground);
+}
+
+.lanes i {
+  position: absolute;
+  bottom: 10px;
+  left: 0;
+  width: calc(100% / 3);
+  height: 50px;
+  padding-inline: 10px;
+  transform: translateX(calc(var(--place) * 100%));
+  transition: transform 640ms var(--ease-out-expo);
+}
+
+.lanes i::before {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(#111 0 0) 14px 15px / 58% 6px no-repeat, linear-gradient(rgb(0 0 0 / 0.35) 0 0) 14px 29px / 34% 6px no-repeat #9db0ff;
+  content: "";
+}
+
+.board:last-child .lanes i {
+  transition-delay: 160ms;
+}
+
+.truth {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  padding-block: clamp(20px, 4cqi, 30px);
+  gap: 10px;
+}
+
+.truth span {
+  color: var(--quiet);
+}
+
+.truth b {
+  font-size: clamp(27px, 5cqi, 36px);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+}
+
+/* The same, or only alike */
+
+.same {
+  display: grid;
+  gap: clamp(26px, 5cqi, 38px);
+}
+
+.circles {
+  display: grid;
+  container-type: inline-size;
+  grid-template-columns: 1fr 1fr;
+  justify-items: center;
+}
+
+.circles span {
+  display: grid;
+  width: min(100%, 230px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff;
+  color: #1736c9;
+  font-size: clamp(36px, 10cqi, 70px);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 1;
+  place-items: center;
+  transition: translate 720ms var(--ease-out-expo);
+}
+
+.circles span + span {
+  background: #9db0ff;
+  color: #0a1c70;
+}
+
+.circles[data-long="true"] span {
+  font-size: clamp(25px, 7cqi, 48px);
+}
+
+/* Half of the row is exactly the distance between the two centres. */
+.circles[data-same="true"] span {
+  translate: 25cqi;
+}
+
+.circles[data-same="true"] span + span {
+  translate: -25cqi;
+}
+
+.same dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.same dl > div {
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+}
+
+.same dt {
+  color: var(--quiet);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 15px;
+  letter-spacing: 0;
+}
+
+.same dd {
+  font-size: clamp(28px, 6cqi, 42px);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+}
+
+.same div[data-true="false"] dd {
+  color: var(--flag);
+}
+
+.same > p {
+  max-width: 30em;
+  text-wrap: pretty;
+}
+
+/* New objects along the changed path */
+
+.references {
+  display: grid;
+  gap: clamp(24px, 5cqi, 36px);
+}
+
+.references svg {
+  overflow: visible;
+  width: 100%;
+}
+
+.references svg path {
+  fill: none;
+  stroke: #6c6c6c;
+  stroke-width: 2.5;
+}
+
+.references svg path[data-fresh] {
+  stroke: var(--flag);
+}
+
+.references svg text {
+  fill: #111;
+  font-size: 29px;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  text-anchor: middle;
+}
+
+.references svg .name {
+  fill: #fff;
+}
+
+.references svg rect {
+  fill: #9db0ff;
+}
+
+.references svg g[data-fresh="true"] rect {
+  fill: var(--flag);
+}
+
+.references > p {
+  display: grid;
+  align-items: baseline;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 20px;
+}
+
+.references code {
+  color: var(--quiet);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 15px;
+  letter-spacing: 0;
+}
+
+.references p strong {
+  font-size: clamp(32px, 7cqi, 50px);
+  font-weight: 500;
+  grid-row: span 2;
+  letter-spacing: -0.05em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .write ol::before {
+    animation: path-down 1100ms var(--ease-standard) both;
+  }
+
+  .write li::before {
+    animation: step-on 360ms var(--ease-standard) calc(var(--at) * 170ms) both;
+  }
+
+  .write li span {
+    animation: note-in 460ms var(--ease-out-expo) 760ms both;
+  }
+
+  .truth b {
+    animation: note-in 420ms var(--ease-out-expo) both;
+  }
+
+  .references svg {
+    animation: drawing-in 320ms var(--ease-standard) both;
+  }
+}
+
+@keyframes path-down {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes step-on {
+  from {
+    background: var(--ground);
+    border-color: #6f84e6;
+  }
+
+  60% {
+    background: #fff;
+  }
+}
+
+@keyframes note-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes drawing-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@container (max-width: 560px) {
+  .same > p {
+    min-height: 2.6em;
+  }
+
+  .write [role="group"] button {
+    font-size: 15px;
+  }
+}
+
+@supports (corner-shape: squircle) {
+  .write li span,
+  .lanes,
+  .lanes i::before {
+    corner-shape: squircle;
+  }
+}

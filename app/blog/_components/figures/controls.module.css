@@ -1,0 +1,133 @@
+.choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.choice button,
+.press {
+  min-height: 44px;
+  padding: 9px 16px 10px;
+  border-radius: var(--radius-md);
+  background: var(--fill);
+  color: inherit;
+  font-size: 17px;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  text-align: left;
+  transition:
+    background-color 200ms var(--ease-standard),
+    color 200ms var(--ease-standard),
+    opacity 200ms var(--ease-standard);
+}
+
+.choice button[aria-pressed="true"],
+.press {
+  background: var(--on);
+  color: var(--ground);
+}
+
+.press:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.switch {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 12px;
+  font-size: 17px;
+  text-align: left;
+}
+
+.switch i {
+  position: relative;
+  width: 50px;
+  height: 30px;
+  flex: none;
+  border-radius: 99px;
+  background: var(--rule);
+  transition: background-color 240ms var(--ease-standard);
+}
+
+.switch i::before {
+  position: absolute;
+  width: 22px;
+  border-radius: 50%;
+  background: #fff;
+  content: "";
+  inset: 4px auto 4px 4px;
+  transition: translate 420ms var(--ease-out-expo);
+}
+
+.switch[aria-checked="true"] i {
+  background: var(--switch, #1736c9);
+}
+
+.switch[aria-checked="true"] i::before {
+  translate: 20px;
+}
+
+.slider {
+  display: grid;
+  gap: 6px;
+}
+
+.slider span {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 20px;
+}
+
+.slider b {
+  font-size: clamp(25px, 4.4cqi, 32px);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+.slider input {
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  appearance: none;
+  background: linear-gradient(to right, var(--on) var(--at), var(--rule) var(--at)) center / 100% 3px no-repeat;
+  cursor: grab;
+}
+
+.slider input::-webkit-slider-thumb {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  appearance: none;
+  background: var(--on);
+}
+
+.slider input::-moz-range-thumb {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--on);
+}
+
+@media (hover: hover) {
+  .choice button:not([aria-pressed="true"]):hover {
+    background: var(--rule);
+  }
+
+  .press:not(:disabled):hover {
+    opacity: 0.88;
+  }
+}
+
+@supports (corner-shape: squircle) {
+  .choice button,
+  .press {
+    corner-shape: squircle;
+  }
+}

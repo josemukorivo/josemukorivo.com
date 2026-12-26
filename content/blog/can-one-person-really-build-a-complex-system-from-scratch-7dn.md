@@ -69,6 +69,8 @@ authenticate → authorise → validate → update → record activity → publi
 
 The service owns that sequence. An API route, worker, integration, or Maya tool can call the same service without receiving a private route around the rules.
 
+<WritePath />
+
 Repositories use explicit SQL. FortyOne has many relational questions: which stories support this objective, who belongs to this team, which sprint contains this work? SQL keeps those joins and transaction boundaries visible.
 
 Dependencies are wired in one Go composition root. It is verbose, and I prefer that to runtime discovery. I can see which services depend on stories, reports, calendars, or integrations and replace those dependencies in tests.
@@ -84,6 +86,8 @@ domain event → Redis Pub/Sub → Go SSE hub → EventSource → query cache
 Each browser subscribes to a workspace stream and a private notification stream. Keeping them separate prevents a workspace broadcast from carrying one person's notification data.
 
 The stream improves freshness; it is not a database. Redis Pub/Sub is ephemeral, and a disconnected client can miss an event. PostgreSQL remains authoritative, so the browser can invalidate a query and read the current state again.
+
+<RealtimePath />
 
 This trade-off keeps the protocol small. If the product later needs durable replay, event IDs and a log can be added without pretending the current stream already provides them.
 

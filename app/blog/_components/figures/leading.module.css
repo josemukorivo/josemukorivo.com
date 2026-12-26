@@ -1,0 +1,261 @@
+/* A bad moment, thought through or not */
+
+.awkward {
+  display: grid;
+  justify-items: start;
+  gap: clamp(20px, 4cqi, 30px);
+}
+
+.page {
+  position: relative;
+  width: 100%;
+  min-height: 330px;
+  padding: clamp(20px, 4.6cqi, 34px);
+  border-radius: var(--radius-md);
+  background: #fff;
+  color: #111;
+}
+
+.page > strong {
+  font-size: clamp(24px, 4.4cqi, 31px);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+}
+
+.writing {
+  display: grid;
+  margin-top: 24px;
+  gap: 14px;
+}
+
+.writing i {
+  height: 9px;
+  border-radius: 3px;
+  background: #c9cede;
+  opacity: 0.22;
+  transition: opacity 420ms var(--ease-standard) calc(var(--at) * 45ms);
+}
+
+.awkward[data-considered="true"] .writing i {
+  opacity: 1;
+}
+
+.message {
+  position: absolute;
+  display: grid;
+  width: min(330px, calc(100% - 40px));
+  padding: 18px 20px 20px;
+  border-radius: var(--radius-md);
+  background: #ececef;
+  gap: 6px;
+  left: 50%;
+  top: 50%;
+  translate: -50% -38%;
+}
+
+.awkward[data-considered="true"] .message {
+  width: min(400px, calc(100% - 40px));
+  background: #1736c9;
+  color: #fff;
+}
+
+.message b {
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.message span {
+  line-height: 1.4;
+}
+
+.message em {
+  justify-self: start;
+  margin-top: 10px;
+  padding: 7px 14px 8px;
+  border-radius: var(--radius-sm);
+  background: #fff;
+  color: #111;
+  font-family: inherit;
+  font-style: normal;
+  line-height: 1.2;
+}
+
+.awkward[data-considered="true"] .message em {
+  color: #1736c9;
+}
+
+/* A pile on a wrong guess */
+
+.late {
+  display: grid;
+  gap: clamp(20px, 4cqi, 32px);
+}
+
+.pile {
+  display: grid;
+  align-items: end;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 20px;
+}
+
+.pile p {
+  display: grid;
+  padding-bottom: 6px;
+  gap: 8px;
+}
+
+.pile strong {
+  font-size: clamp(42px, 11.4cqi, 82px);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 0.92;
+  white-space: nowrap;
+}
+
+.pile span {
+  min-height: 3.9em;
+  max-width: 230px;
+  color: var(--quiet);
+}
+
+.pile svg {
+  overflow: visible;
+  width: 100%;
+}
+
+.floor {
+  stroke: var(--rule);
+  stroke-width: 2;
+}
+
+.block rect {
+  fill: #fff;
+  opacity: 0;
+  transform: translateY(-46px);
+  transition:
+    opacity 180ms var(--ease-standard),
+    transform 460ms var(--ease-out-expo);
+}
+
+.block:nth-of-type(even) rect {
+  fill: #cbd6ff;
+}
+
+.block rect[data-first="true"] {
+  fill: var(--flag);
+}
+
+.block[data-up="true"] rect {
+  opacity: 1;
+  transform: none;
+}
+
+/* The reason, one step at a time */
+
+.why {
+  display: grid;
+  gap: clamp(24px, 5cqi, 38px);
+}
+
+.why dl > div {
+  position: relative;
+  display: grid;
+  padding: 0 0 clamp(24px, 4.4cqi, 32px) 38px;
+  gap: 3px;
+}
+
+.why dl > div:last-child {
+  padding-bottom: 0;
+}
+
+.why dl > div::before {
+  position: absolute;
+  z-index: 1;
+  top: 5px;
+  left: 0;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #7f97ff;
+  content: "";
+}
+
+.why dl > div:not(:last-child)::after {
+  position: absolute;
+  top: 12px;
+  bottom: -12px;
+  left: 6.5px;
+  width: 2px;
+  background: #7f97ff;
+  content: "";
+  transform-origin: 50% 100%;
+}
+
+.why div[data-missing="true"]::before {
+  border: 2px solid var(--flag);
+  background: var(--ground);
+}
+
+.why div[data-missing="true"]:not(:last-child)::after {
+  background: repeating-linear-gradient(var(--flag) 0 4px, transparent 4px 10px);
+}
+
+.why dt {
+  color: var(--quiet);
+}
+
+.why dd {
+  font-size: clamp(23px, 4.5cqi, 32px);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.why div[data-missing="true"] dd {
+  color: var(--flag);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .message {
+    animation: message-in 460ms var(--ease-out-expo) both;
+  }
+
+  .why dl > div {
+    animation: rung-in 420ms var(--ease-standard) calc(var(--at) * 170ms) both;
+  }
+
+  .why dl > div:not(:last-child)::after {
+    animation: line-up 300ms var(--ease-standard) calc(var(--at) * 170ms - 60ms) both;
+  }
+}
+
+@keyframes message-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes rung-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes line-up {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@supports (corner-shape: squircle) {
+  .page,
+  .message,
+  .message em {
+    corner-shape: squircle;
+  }
+}

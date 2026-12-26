@@ -45,6 +45,8 @@ What appears while data loads? Why is this action disabled? Where does focus mov
 
 Product copy matters here. “Something went wrong” reports a fact about the system but gives the person nothing to do. A useful message says what happened in plain language, whether any work was lost, and what to try next.
 
+<AwkwardStates />
+
 These states are routine parts of software. Leaving them to a framework default is still a design decision, just an accidental one.
 
 ## Choose defaults deliberately

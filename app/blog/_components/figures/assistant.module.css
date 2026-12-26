@@ -1,0 +1,266 @@
+/* Two roads to the same tools */
+
+.roads {
+  display: grid;
+  justify-items: center;
+}
+
+.map {
+  position: relative;
+  display: grid;
+  width: 100%;
+  grid-template-columns: 1fr 1fr;
+}
+
+.map svg {
+  position: absolute;
+  overflow: visible;
+  width: 100%;
+  height: 100%;
+  fill: none;
+}
+
+.map path {
+  stroke: var(--rule);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.map g[data-on="true"] path {
+  stroke: #fff;
+  stroke-width: 3;
+}
+
+.map .traffic {
+  opacity: 0;
+}
+
+.map ol {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  padding-block: clamp(84px, 17cqi, 116px);
+  gap: clamp(22px, 4.4cqi, 32px);
+  transition: opacity 260ms var(--ease-standard);
+}
+
+.map li {
+  padding: 4px 8px;
+  background: var(--ground);
+  color: #8b9df0;
+  font-size: clamp(19px, 4.4cqi, 31px);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+  text-align: center;
+  text-wrap: balance;
+  transition: color 260ms var(--ease-standard);
+}
+
+.map ol[data-on="true"] li {
+  color: #fff;
+}
+
+.tools {
+  display: grid;
+  justify-items: center;
+  padding: 18px 26px 21px;
+  border-radius: var(--radius-md);
+  background: #fff;
+  color: #1736c9;
+  gap: 2px;
+  text-align: center;
+}
+
+.tools strong {
+  font-size: clamp(24px, 4.8cqi, 33px);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+
+/* Sound in pieces, then whole */
+
+.recording {
+  display: grid;
+  gap: clamp(28px, 6cqi, 44px);
+}
+
+.sound {
+  display: grid;
+  height: clamp(120px, 27cqi, 180px);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.sound span {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  padding-inline: 6px;
+  background: #2b2b2b;
+  border-radius: var(--radius-md);
+  margin-inline: 4px;
+  transition:
+    background-color 420ms var(--ease-standard),
+    border-radius 520ms var(--ease-out-expo),
+    margin 520ms var(--ease-out-expo);
+}
+
+.sound i {
+  width: clamp(3px, 1cqi, 6px);
+  border-radius: 9px;
+  background: #9db0ff;
+  transition: background-color 420ms var(--ease-standard);
+}
+
+.recording[data-stopped="true"] .sound span {
+  /* Overlapping by a hair, so no seam shows between them. */
+  border-radius: 0;
+  margin-inline: -0.5px;
+  background: #1736c9;
+}
+
+.recording[data-stopped="true"] .sound span:first-child {
+  border-radius: var(--radius-md) 0 0 var(--radius-md);
+  margin-left: 0;
+}
+
+.recording[data-stopped="true"] .sound span:last-child {
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  margin-right: 0;
+}
+
+.recording[data-stopped="true"] .sound i {
+  background: #fff;
+}
+
+.recording > p {
+  display: grid;
+  gap: 6px;
+}
+
+.recording p strong {
+  font-size: clamp(34px, 8cqi, 58px);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 1;
+}
+
+.recording p span {
+  color: var(--quiet);
+}
+
+/* One call, checked */
+
+.trace {
+  display: grid;
+  gap: clamp(24px, 5cqi, 36px);
+}
+
+.trace li {
+  display: grid;
+  align-items: baseline;
+  padding-block: 16px 18px;
+  border-top: 1px solid var(--rule);
+  grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr);
+  gap: 2px 20px;
+}
+
+.trace li:last-child {
+  padding-bottom: 0;
+}
+
+.trace li span {
+  color: var(--quiet);
+}
+
+.trace li strong {
+  font-size: clamp(21px, 4cqi, 28px);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.16;
+  text-wrap: balance;
+}
+
+.trace li code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: clamp(14px, 2.5cqi, 16px);
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+
+.trace[data-refused="true"] li:nth-child(3) strong {
+  justify-self: start;
+  padding: 7px 13px 9px;
+  border-radius: var(--radius-sm);
+  background: var(--flag);
+  color: #111;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .map g[data-on="true"] .traffic {
+    animation: travel 2.6s linear infinite;
+    opacity: 1;
+    stroke: var(--flag);
+    stroke-dasharray: 5 95;
+    stroke-linecap: round;
+    stroke-width: 6;
+  }
+
+  .recording[data-stopped="false"] .sound i {
+    animation: hum 1.5s var(--ease-standard) calc(var(--bar) * -190ms) infinite alternate;
+  }
+
+  .trace li {
+    animation: step-in 380ms var(--ease-standard) both;
+  }
+
+  .trace li:nth-child(2) {
+    animation-delay: 120ms;
+  }
+
+  .trace li:nth-child(3) {
+    animation-delay: 300ms;
+  }
+
+  .trace li:nth-child(4) {
+    animation-delay: 480ms;
+  }
+}
+
+@keyframes travel {
+  from {
+    stroke-dashoffset: 5;
+  }
+
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes hum {
+  from {
+    transform: scaleY(0.62);
+  }
+}
+
+@keyframes step-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@container (max-width: 560px) {
+  .trace li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@supports (corner-shape: squircle) {
+  .tools,
+  .sound span,
+  .trace li strong {
+    corner-shape: squircle;
+  }
+}

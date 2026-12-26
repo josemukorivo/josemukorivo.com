@@ -39,6 +39,8 @@ The parser maps those fields to `APP_HOST`, `APP_PORT`, `APP_TIMEOUT`, and `APP_
 
 I keep that dynamic work behind `Parse`. Once it returns, the application has an ordinary typed `Config` value.
 
+<EnvToStruct />
+
 ## Values, types, and kinds
 
 The two functions I use first are:

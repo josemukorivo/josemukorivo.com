@@ -37,6 +37,8 @@ I prefer to bring product, design, and engineering together around the risky par
 
 Review should continue in small pieces. Feedback on a day of work is a conversation. The same feedback on three weeks of work feels like a threat to the deadline.
 
+<LateReview />
+
 ## Make common mistakes harder
 
 Culture cannot depend on everyone remembering every rule. People are busy, and the same mistakes will return unless the environment changes.

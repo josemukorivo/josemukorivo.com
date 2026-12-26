@@ -1,0 +1,93 @@
+/*
+ * Drawings in the articles. Each sits on a sheet in one of the site's colours,
+ * and everything on it is sized by the sheet's own width.
+ */
+
+.stage {
+  margin: 2.6em 0;
+}
+
+.sheet {
+  --flag: #ff9d6b;
+
+  overflow: clip;
+  padding: clamp(22px, 5.6cqi, 44px);
+  border-radius: var(--radius-lg);
+  background: var(--ground);
+  color: var(--on);
+  container-type: inline-size;
+  font-family: var(--font-display);
+  font-size: 17px;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+
+.sheet[data-sheet="blue"] {
+  --ground: #1736c9;
+  --on: #fff;
+  --quiet: #c3cdff;
+  --rule: rgb(255 255 255 / 0.26);
+  --fill: rgb(255 255 255 / 0.13);
+}
+
+.sheet[data-sheet="black"] {
+  --ground: #111;
+  --on: #fff;
+  --quiet: #a8a8a8;
+  --rule: rgb(255 255 255 / 0.2);
+  --fill: rgb(255 255 255 / 0.1);
+}
+
+.sheet[data-sheet="sky"] {
+  --ground: #cbd6ff;
+  --on: #0a1c70;
+  --quiet: #3c4d9c;
+  --rule: rgb(10 28 112 / 0.24);
+  --fill: rgb(10 28 112 / 0.1);
+}
+
+.sheet button {
+  cursor: pointer;
+}
+
+.sheet button:focus-visible,
+.sheet input:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: 3px;
+}
+
+.caption {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+@supports (corner-shape: squircle) {
+  .sheet {
+    corner-shape: squircle;
+  }
+}
+
+@media (max-width: 680px) {
+  .stage {
+    margin-inline: calc(var(--page-pad) * -1 + 8px);
+  }
+
+  .caption {
+    padding-inline: calc(var(--page-pad) - 8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet *,
+  .sheet *::before,
+  .sheet *::after {
+    animation-delay: 0s !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -55,6 +55,8 @@ routes → product modules → UI primitives → utilities
 
 A project form can import a dialog. The dialog must never import the projects module. That rule keeps product knowledge out of the shared layer.
 
+<ImportDirection />
+
 Each module can expose a small public surface:
 
 ```ts
@@ -94,6 +96,8 @@ I separate state by where its truth lives:
 - Server data belongs to the API or database.
 - Filters, search, sorting, and pagination often belong in the URL.
 - Drafts, menus, and dialogs usually belong in local React state.
+
+<StateHomes />
 
 TanStack Query is useful when server data needs background updates, optimistic mutations, polling, or coordinated cache invalidation. I still treat its cache as a view of server data, not as a second place for business rules.
 

@@ -58,6 +58,8 @@ Object.is(project, project); // true
 
 Two object literals can contain the same data and still be different values because they are different objects.
 
+<SameValue />
+
 ## React's helper
 
 The current React source uses native `Object.is` when it exists and falls back to this function:
@@ -152,6 +154,8 @@ Object.is(previous, next); // false
 ```
 
 Unchanged branches can keep their references. Changed branches receive new ones. This gives React a cheap signal without requiring a deep comparison of the whole object.
+
+<References />
 
 The practical model is simple: primitives compare by value, objects compare by identity, and React uses those comparisons as one input to its rendering decisions. Once I keep reference identity in mind, many surprising Effect runs and missed updates stop being surprising.
 

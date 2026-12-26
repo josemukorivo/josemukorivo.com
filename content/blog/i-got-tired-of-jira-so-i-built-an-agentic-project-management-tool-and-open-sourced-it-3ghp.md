@@ -38,6 +38,8 @@ Work often starts in GitHub, Slack, customer feedback, or a support conversation
 
 FortyOne stores these items as integration requests. A team can review the original context, choose an owner, add an estimate, connect a goal, schedule the work, and then accept or decline it.
 
+<RequestTray />
+
 The point of this boundary is product judgment. GitHub owns its issue. A customer owns the problem they reported. FortyOne owns the decision to make that input part of the delivery plan.
 
 Accepted requests keep a link to their source. A GitHub issue can stay connected to its story, and public feedback can show a useful status without exposing internal implementation detail.
@@ -61,6 +63,8 @@ This tool-based design also makes answers less speculative. Maya can read the cu
 Assigning a story is usually presented as choosing a name from a menu. A responsible assignment also depends on existing work, estimates, role context, and calendar availability.
 
 FortyOne builds a candidate set from product data. It knows each person's active work, estimated load, recent activity, and busy calendar windows. A deterministic planner finds available time first. An AI adviser can consider work fit among those valid candidates, but it cannot choose someone outside the set.
+
+<RoomInTheWeek />
 
 If no one has enough room, the result should say so. A date generated to satisfy a required field is worse than an explicit scheduling risk.
 

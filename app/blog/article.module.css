@@ -312,7 +312,7 @@
   }
 }
 
-/* Body */
+/* Body. What is inside a drawing has styles of its own. */
 
 .articleBody {
   --article-code-radius: var(--radius-lg);
@@ -363,19 +363,19 @@
   line-height: 1.2;
 }
 
-.articleBody :is(p, ul, ol, table) {
+.articleBody :is(p, ul, ol, table):not(:where([data-drawing] *)) {
   margin: 1.25em 0;
 }
 
-.articleBody :is(ul, ol) {
+.articleBody :is(ul, ol):not(:where([data-drawing] *)) {
   padding-left: 1.3em;
 }
 
-.articleBody ul {
+.articleBody ul:not(:where([data-drawing] *)) {
   list-style: disc;
 }
 
-.articleBody ol {
+.articleBody ol:not(:where([data-drawing] *)) {
   list-style: decimal;
 }
 
@@ -387,7 +387,7 @@
   list-style: none;
 }
 
-.articleBody li + li {
+.articleBody li + li:not(:where([data-drawing] *)) {
   margin-top: 0.5em;
 }
 
@@ -416,7 +416,7 @@
   text-decoration: none;
 }
 
-.articleBody em {
+.articleBody em:not(:where([data-drawing] *)) {
   font-family: var(--font-schibsted-italic), var(--font-body);
   font-style: italic;
 }
@@ -491,12 +491,12 @@
 
 /* Code, on the same black as Config's example. */
 
-.articleBody code {
+.articleBody code:not(:where([data-drawing] *)) {
   font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   font-size: 0.86em;
 }
 
-.articleBody :not(pre) > code {
+.articleBody :not(pre) > code:not(:where([data-drawing] *)) {
   padding: 2px 6px;
   border-radius: var(--article-inline-code-radius);
   background: color-mix(in srgb, var(--text) 7%, transparent);

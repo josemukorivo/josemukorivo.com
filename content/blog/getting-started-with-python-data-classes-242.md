@@ -53,6 +53,8 @@ amina == Programmer(name="Amina", age=29)
 
 The decorator reads the annotated fields and generates `__init__`, `__repr__`, and `__eq__` by default. The result is still a normal Python class. You can add methods, properties, and custom behaviour as usual.
 
+<GeneratedMethods />
+
 ## Fields and defaults
 
 The order of the fields becomes the order of the generated constructor arguments:
@@ -78,6 +80,8 @@ class Team:
 ```
 
 `default_factory` runs for each new `Team`, so every instance gets its own list. Using one list as a class-level default would make instances share it.
+
+<SharedList />
 
 `field` also lets you control generated behaviour. A secret, for example, probably should not appear in logs:
 

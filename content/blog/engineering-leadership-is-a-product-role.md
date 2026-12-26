@@ -46,6 +46,8 @@ If a team cannot explain why its current work matters, a busy roadmap offers lit
 3. The change we believe will help.
 4. The work we are choosing now.
 
+<WhyChain />
+
 This also makes technical work easier to discuss. “We need to fix technical debt” is a weak argument. Which customer outcome is blocked? What failure is becoming likelier? What will this investment let us change safely? Those answers allow everyone to weigh the work against other commitments.
 
 ## Stay close without taking over
